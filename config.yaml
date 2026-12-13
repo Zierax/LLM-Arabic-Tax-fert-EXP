@@ -196,6 +196,14 @@ analysis:
   # token-inflation result.
   illustrative_price_usd_per_1m: 0.50
 
+# Cross-language premium on content-matched FLORES-200 sentences.
+# Default local layout: extract flores200_dataset.tar.gz under data/.
+premium:
+  source_url: https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+  split: devtest
+  english_code: eng_Latn
+  arabic_code: arb_Arab
+
 # Fill these from the provider's pricing page on the day of the run.
 # Values are USD per 1M *input* text tokens, standard tier, excluding output,
 # cached-input discounts, batch discounts and taxes. `null` means "not filled".

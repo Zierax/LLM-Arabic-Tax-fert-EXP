@@ -97,13 +97,21 @@ d_i = (tokens_candidate_i - tokens_reference_i) / words_raw_i
 - **Weighting difference (`docs/METHODOLOGY.md` section 7.4)**: Wilcoxon weights documents equally; aggregate `ratio` weights words. They can disagree (`results/COMPARISON.md` section 3.4: `o200k` `raw` aggregate ratio 1.023 [1.001, 1.047] vs `median_diff` +0.357 vs `win_rate_less` 16.7% — aggregate pulled toward 1.0 by `diacritized` minority where `o200k` wins big due to `aratoken` `raw` UNK collapse). Both reported; interpretation requires both values (`COMPARISON.md` line 15: "positive `delta` means ..."; section 3.4 table with all statistics).
 - **Implementation (`docs/METHODOLOGY.md` section 7; `compare.py`)**: Python standard library only (`import` list: `argparse`, `json`, `math`, `collections.defaultdict`, `datetime`, `pathlib`, `typing`). `scipy` unavailable; `numpy` 2.5.4 installed but not required for `compare.py`. `results/COMPARISON.md` line 55: `scipy` not installed and not required.
 
+### 6.1 Cross-language premium (FLORES-200, `premium.py`)
+
+- **Source:** FLORES-200 `devtest` (`n` = 1,012 aligned sentence pairs, `eng_Latn`/`arb_Arab`); per-file SHA-256 and metadata domains are recorded in `results/premium.json`. The tarball URL is pinned in `config.yaml` (`premium.source_url`); extracted sentence files are local artefacts and are not stored in the outputs (counts and hashes only).
+- **Measure:** per tokenizer, premium = `sum(Arabic tokens) / sum(English tokens)` on the same sentences. Primary mode is as-delivered (`raw` on both sides). The Arabic-normalized mode is diagnostic only (AraToken pipeline on Arabic text; English remains `raw`). Byte premium (Arabic bytes / English bytes) is reported as the tokenizer-independent cross-language denominator. A premium below 1 for Arabic-specialized/BERT tokenizers reflects their poor English encoding, not an Arabic advantage.
+- **Statistics:** sentence-level paired bootstrap ratio intervals (2,000 replicates), Wilcoxon signed-rank on `(ar-en)/en_words` diffs, Holm correction within each mode family. Every premium number must state split, `n`, mode/view and denominator.
+- **Results:** `results/PREMIUM.md` + `results/premium.json`. Headline `raw` premiums: `qwen3` 1.628 [1.611, 1.647], `o200k` proxy 1.381 [1.367, 1.395], `aratoken_lep` 0.869 [0.861, 0.877]; byte premium 1.599 [1.585, 1.615] (`n` = 1,012 pairs).
+- **Limits:** FLORES-style sentences only; alignment is by line order within the split (per FLORES README); no gold-morpheme denominator is used here.
+
 ---
 
 ## 7. Threats / limitations (`docs/METHODOLOGY.md` section 9; `results/COMPARISON.md` section 8; `docs/RESEARCH.md` point 6; `docs/RUNBOOK.md` hardware verification)
 
 - **No cost (`cost ratio`) result**: `token inflation` = 1.270 (`aratoken` `aratoken_norm`); `token inflation` = 1.856 (`o200k` `aratoken_norm`). No `provider price` configured (`config.yaml` `pricing` = `illustrative_price_usd_per_1m: 0.5` artificial anchor). `cost ratio` blocked; `results/REPORT.md` = `-`.
 - **No TTFT (`TTFT slope`) result**: `docs/RUNBOOK.md` section 4 protocol defined (`nvidia-smi` verification required + `vLLM`); not executed (`results/TTFT.md` = `not_executed`; `hardware_unverified` if applicable). `results/COMPARISON.md` line 5: no `TTFT slope (ms/token)` claim made.
-- **No English-Arabic arm**: `strata` = Arabic only; no English tokenizer (`stratum`=`en`) or English corpus; no English-vs-Arabic `token inflation` comparison possible (`results/COMPARISON.md` line 5: "no English arm").
+- **Main corpus has no English arm**: the 50,000-word corpus in section 2 remains Arabic-only; no English whitespace-`token inflation` comparison on unrelated corpora is made from it. The separate FLORES premium arm (section 6.1) is content-matched and does not change the main-corpus claims.
 - **No quality (`quality` / `accuracy`) evaluation**: `token inflation` (`fertility`) ≠ model quality. `arabert` `raw` `diacritized` `unk_rate` = 98.48% (`unk` = 7,399 of 7,513); `camelbert` `raw` `diacritized` = 98.59% (`unk` = 7,399 of 7,505). Not evidence of efficient encoding (`results/COMPARISON.md` section 3.1; `docs/METHODOLOGY.md` section 5.3; `docs/RESEARCH.md` point 6; `docs/METHODOLOGY.md` section 9.6).
 - **Raw confounded (`docs/METHODOLOGY.md` section 4)**: `raw` mixes vocabulary, internal normalizer differences (`normalize_aratoken` vs tokenizer's own `NFKC`/`lower`/`WordPiece`), and UNK behavior (`aratoken` `raw` out-of-distribution). `aratoken_norm` removes confound but also removes diacritics; it answers vocabulary-efficiency questions (`token inflation` comparison), not diacritized-cost questions (`docs/METHODOLOGY.md` section 4.3; `docs/RESEARCH.md` H5; `results/COMPARISON.md` section 3.4; `docs/METHODOLOGY.md` section 9.4).
 - **Corpus-specific (`docs/METHODOLOGY.md` section 3)**: micro-average (`metrics[*].scope`=`all`) word-weighted; MSA (`stratum`=`msa`) 55% dominates. Per-stratum (`scope`=`stratum`) is required for honest reading (`results/COMPARISON.md` section 5; `docs/METHODOLOGY.md` section 3.3). Macro-average (`stratum` mean) not headline.
@@ -125,6 +133,9 @@ python bench.py tokenize --tokenizers o200k,qwen3,aratoken,aratoken_lep,arabert,
 # Statistical comparison (standard library; scipy not required)
 python compare.py --results-dir results --out-dir results
 # Verify: results/COMPARISON.md + results/comparison.json; every number includes n, CI, view, stratum; no Arabic text; terminology rules met (token inflation, cost ratio blocked, TTFT slope blocked, o200k proxy label, provider-reported count excluded, local tokenizer count present)
+# Cross-language premium (extract FLORES-200 first; default local layout data/flores200_dataset)
+python premium.py --flores-root data/flores200_dataset --split devtest
+# Verify: results/PREMIUM.md + results/premium.json (n=1,012 pairs on devtest; raw premium primary, Arabic-normalized diagnostic labelled; byte premium reported)
 # Report synthesis (optional; REPORT.md not required for MVP; deleted to minimize files)
 python bench.py report --out-dir results
 ```
