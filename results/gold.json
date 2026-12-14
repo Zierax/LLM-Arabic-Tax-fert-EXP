@@ -1,0 +1,3591 @@
+{
+  "meta": {
+    "created_at": "2026-12-14T20:41:31+00:00",
+    "dataset": "NoorGhateh public sample (Zenodo 10.5281/zenodo.18138582, CC BY 4.0)",
+    "dataset_url": "https://zenodo.org/records/18138582",
+    "input": "NoorGhateh_wordsxml.xml",
+    "input_sha256": "16b696705414824b230225d51b48b1e36fbbe7fcc9b7843150e65a3e41a5cadd",
+    "domain": "Classical jurisprudential Arabic (Sharayeh al-Islam), fine-grained human segmentation",
+    "n_boot": 2000,
+    "ci": 0.95,
+    "seed": 20261025,
+    "config_file": "config.yaml",
+    "camel_gold_available": true
+  },
+  "gold_stats": {
+    "n_items": 313,
+    "n_unique_words": 312,
+    "n_concat_ok": 261,
+    "n_morphemes": 510,
+    "affix_value_counts": {
+      "هسته": 307,
+      "پيشوند": 176,
+      "پسوند": 27
+    },
+    "n_diacritized_words": 0
+  },
+  "by_tokenizer": {
+    "o200k": {
+      "status": {
+        "status": "ok",
+        "class": "english-centric-proxy",
+        "optional": false,
+        "kind": "tiktoken",
+        "encoding": "o200k_base",
+        "vocab_size": 200019,
+        "version": "tiktoken:o200k_base:200019"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 611,
+          "unk": 0
+        },
+        "gold": {
+          "tokens": 858,
+          "unk": 0
+        },
+        "d3lite": {
+          "tokens": 808,
+          "unk": 0
+        },
+        "camel": {
+          "tokens": 796,
+          "unk": 0
+        }
+      },
+      "tokens_per_morpheme_raw": 1.4045977011494253,
+      "tokens_per_morpheme_goldseg": 1.9724137931034482,
+      "unk_rate_raw": 0.0,
+      "ratio_gold_vs_raw": 1.4042553191489362,
+      "ratio_gold_vs_raw_ci": [
+        1.3580852762695625,
+        1.4536626145720055
+      ],
+      "ratio_d3lite_vs_raw": 1.3224222585924714,
+      "ratio_d3lite_vs_raw_ci": [
+        1.274865247072754,
+        1.3665099587022447
+      ],
+      "ratio_camel_vs_raw": 1.3027823240589198,
+      "ratio_camel_vs_raw_ci": [
+        1.2553516060606869,
+        1.3506536086863954
+      ]
+    },
+    "qwen3": {
+      "status": {
+        "status": "ok",
+        "class": "massive-multilingual",
+        "optional": false,
+        "kind": "hf",
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "tokenizer_class": "Qwen2TokenizerFast",
+        "is_fast": true,
+        "vocab_size": 151669,
+        "model_max_length": 131072,
+        "version": "hf:Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218:Qwen2TokenizerFast"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 611,
+          "unk": 0
+        },
+        "gold": {
+          "tokens": 827,
+          "unk": 0
+        },
+        "d3lite": {
+          "tokens": 782,
+          "unk": 0
+        },
+        "camel": {
+          "tokens": 773,
+          "unk": 0
+        }
+      },
+      "tokens_per_morpheme_raw": 1.4045977011494253,
+      "tokens_per_morpheme_goldseg": 1.9011494252873564,
+      "unk_rate_raw": 0.0,
+      "ratio_gold_vs_raw": 1.353518821603928,
+      "ratio_gold_vs_raw_ci": [
+        1.3111111111111111,
+        1.396749268292683
+      ],
+      "ratio_d3lite_vs_raw": 1.2798690671031097,
+      "ratio_d3lite_vs_raw_ci": [
+        1.2360848374044826,
+        1.321983224572266
+      ],
+      "ratio_camel_vs_raw": 1.265139116202946,
+      "ratio_camel_vs_raw_ci": [
+        1.2216445796026114,
+        1.3098094871870454
+      ]
+    },
+    "aratoken": {
+      "status": {
+        "status": "ok",
+        "class": "arabic-specialized",
+        "optional": false,
+        "kind": "sentencepiece",
+        "repo": "mariklolik/AraToken",
+        "revision": "6feb597abc5cb579077e57faebde1cf45813c771",
+        "filename": "sentencepiece/fw2hq_sp_drop_norm/sentencepiece.model",
+        "vocab_size": 80000,
+        "published_normalization": "aratoken",
+        "version": "sp:mariklolik/AraToken@6feb597abc5cb579077e57faebde1cf45813c771:sentencepiece/fw2hq_sp_drop_norm/sentencepiece.model:c019204cede4"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 357,
+          "unk": 1
+        },
+        "gold": {
+          "tokens": 676,
+          "unk": 175
+        },
+        "d3lite": {
+          "tokens": 612,
+          "unk": 134
+        },
+        "camel": {
+          "tokens": 596,
+          "unk": 127
+        }
+      },
+      "tokens_per_morpheme_raw": 0.8206896551724138,
+      "tokens_per_morpheme_goldseg": 1.554022988505747,
+      "unk_rate_raw": 0.0028011204481792717,
+      "ratio_gold_vs_raw": 1.8935574229691876,
+      "ratio_gold_vs_raw_ci": [
+        1.7901802854842703,
+        2.002833672897879
+      ],
+      "ratio_d3lite_vs_raw": 1.7142857142857142,
+      "ratio_d3lite_vs_raw_ci": [
+        1.6075425964511358,
+        1.8255029160846332
+      ],
+      "ratio_camel_vs_raw": 1.669467787114846,
+      "ratio_camel_vs_raw_ci": [
+        1.5694040757176309,
+        1.7761713283800893
+      ]
+    },
+    "aratoken_lep": {
+      "status": {
+        "status": "ok",
+        "class": "arabic-specialized-extended",
+        "optional": true,
+        "kind": "hf",
+        "repo": "mariklolik/AraToken-Qwen3-0.6B-LEP",
+        "revision": "6ad58e619a2934b128db32908c939895f1083add",
+        "tokenizer_class": "Qwen2TokenizerFast",
+        "is_fast": true,
+        "vocab_size": 282826,
+        "model_max_length": 131072,
+        "version": "hf:mariklolik/AraToken-Qwen3-0.6B-LEP@6ad58e619a2934b128db32908c939895f1083add:Qwen2TokenizerFast"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 434,
+          "unk": 0
+        },
+        "gold": {
+          "tokens": 687,
+          "unk": 0
+        },
+        "d3lite": {
+          "tokens": 631,
+          "unk": 0
+        },
+        "camel": {
+          "tokens": 628,
+          "unk": 0
+        }
+      },
+      "tokens_per_morpheme_raw": 0.9977011494252873,
+      "tokens_per_morpheme_goldseg": 1.5793103448275863,
+      "unk_rate_raw": 0.0,
+      "ratio_gold_vs_raw": 1.5829493087557605,
+      "ratio_gold_vs_raw_ci": [
+        1.5066747055028304,
+        1.6620054713804715
+      ],
+      "ratio_d3lite_vs_raw": 1.4539170506912442,
+      "ratio_d3lite_vs_raw_ci": [
+        1.376968598286898,
+        1.5325696577446248
+      ],
+      "ratio_camel_vs_raw": 1.4470046082949308,
+      "ratio_camel_vs_raw_ci": [
+        1.367816091954023,
+        1.5311156494340064
+      ]
+    },
+    "arabert": {
+      "status": {
+        "status": "ok",
+        "class": "arabic-bert-baseline",
+        "optional": false,
+        "kind": "hf",
+        "repo": "aubmindlab/bert-base-arabertv02",
+        "revision": "016fb9d6768f522a59c6e0d2d5d5d43a4e1bff60",
+        "tokenizer_class": "BertTokenizerFast",
+        "is_fast": true,
+        "vocab_size": 64000,
+        "model_max_length": 512,
+        "version": "hf:aubmindlab/bert-base-arabertv02@016fb9d6768f522a59c6e0d2d5d5d43a4e1bff60:BertTokenizerFast"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 371,
+          "unk": 0
+        },
+        "gold": {
+          "tokens": 676,
+          "unk": 0
+        },
+        "d3lite": {
+          "tokens": 609,
+          "unk": 0
+        },
+        "camel": {
+          "tokens": 598,
+          "unk": 0
+        }
+      },
+      "tokens_per_morpheme_raw": 0.8528735632183908,
+      "tokens_per_morpheme_goldseg": 1.554022988505747,
+      "unk_rate_raw": 0.0,
+      "ratio_gold_vs_raw": 1.8221024258760108,
+      "ratio_gold_vs_raw_ci": [
+        1.729599141016464,
+        1.923092105263158
+      ],
+      "ratio_d3lite_vs_raw": 1.6415094339622642,
+      "ratio_d3lite_vs_raw_ci": [
+        1.5442169833313906,
+        1.7345372916724247
+      ],
+      "ratio_camel_vs_raw": 1.6118598382749325,
+      "ratio_camel_vs_raw_ci": [
+        1.5154603279441747,
+        1.7119113573407203
+      ]
+    },
+    "camelbert": {
+      "status": {
+        "status": "ok",
+        "class": "arabic-dialect-bert-baseline",
+        "optional": false,
+        "kind": "hf",
+        "repo": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+        "revision": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+        "tokenizer_class": "BertTokenizerFast",
+        "is_fast": true,
+        "vocab_size": 30000,
+        "model_max_length": null,
+        "version": "hf:CAMeL-Lab/bert-base-arabic-camelbert-mix@9be352797bdf28a9ae21e2ae582aaaca7abdb22d:BertTokenizerFast"
+      },
+      "n_words": 261,
+      "n_morphemes": 435,
+      "morphemes_per_word": 1.6666666666666667,
+      "tokens": {
+        "raw": {
+          "tokens": 401,
+          "unk": 0
+        },
+        "gold": {
+          "tokens": 765,
+          "unk": 0
+        },
+        "d3lite": {
+          "tokens": 693,
+          "unk": 0
+        },
+        "camel": {
+          "tokens": 685,
+          "unk": 0
+        }
+      },
+      "tokens_per_morpheme_raw": 0.9218390804597701,
+      "tokens_per_morpheme_goldseg": 1.7586206896551724,
+      "unk_rate_raw": 0.0,
+      "ratio_gold_vs_raw": 1.9077306733167083,
+      "ratio_gold_vs_raw_ci": [
+        1.7908556547619048,
+        2.025062656641604
+      ],
+      "ratio_d3lite_vs_raw": 1.7281795511221945,
+      "ratio_d3lite_vs_raw_ci": [
+        1.6142610837438425,
+        1.8405834941537063
+      ],
+      "ratio_camel_vs_raw": 1.7082294264339153,
+      "ratio_camel_vs_raw_ci": [
+        1.5971546726176782,
+        1.827078477443609
+      ]
+    }
+  },
+  "segmentation_quality": {
+    "d3lite": {
+      "n_scored": 261,
+      "exact_match_rate": 0.8122605363984674,
+      "boundary_precision": 0.9624060150375939,
+      "boundary_recall": 0.735632183908046,
+      "boundary_f1": 0.8338762214983713,
+      "boundary_tp": 128,
+      "boundary_fp": 5,
+      "boundary_fn": 46
+    },
+    "camel": {
+      "n_scored": 261,
+      "exact_match_rate": 0.8352490421455939,
+      "boundary_precision": 0.9841269841269841,
+      "boundary_recall": 0.7126436781609196,
+      "boundary_f1": 0.8266666666666668,
+      "boundary_tp": 124,
+      "boundary_fp": 2,
+      "boundary_fn": 50
+    }
+  },
+  "instances": [
+    {
+      "word": "كتاب",
+      "morphemes": [
+        "كتاب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كتاب",
+      "camel": "كتاب"
+    },
+    {
+      "word": "الطهارة",
+      "morphemes": [
+        "ال",
+        "طهارة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+طهارة",
+      "camel": "ال+طهارة"
+    },
+    {
+      "word": "ويعتمد",
+      "morphemes": [
+        "و",
+        "يعتمد"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+يعتمد",
+      "camel": "و+يعتمد"
+    },
+    {
+      "word": "الغسل",
+      "morphemes": [
+        "ال",
+        "غسل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+غسل",
+      "camel": "ال+غسل"
+    },
+    {
+      "word": "وجه",
+      "morphemes": [
+        "وجه"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "وجه",
+      "camel": "وجه"
+    },
+    {
+      "word": "له",
+      "morphemes": [
+        "ل",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "له",
+      "camel": "له"
+    },
+    {
+      "word": "في",
+      "morphemes": [
+        "في"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "في",
+      "camel": "في"
+    },
+    {
+      "word": "استباحة",
+      "morphemes": [
+        "استباحة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "استباحة",
+      "camel": "استباحة"
+    },
+    {
+      "word": "الصلاة",
+      "morphemes": [
+        "ال",
+        "صلاة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+صلاة",
+      "camel": "ال+صلاة"
+    },
+    {
+      "word": "وكل",
+      "morphemes": [
+        "و",
+        "كل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "وكل",
+      "camel": "و+كل"
+    },
+    {
+      "word": "واحد",
+      "morphemes": [
+        "واحد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "واحد",
+      "camel": "واحد"
+    },
+    {
+      "word": "منها",
+      "morphemes": [
+        "من",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "منها",
+      "camel": "منها"
+    },
+    {
+      "word": "ينقسم",
+      "morphemes": [
+        "ينقسم"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ينقسم",
+      "camel": "ينقسم"
+    },
+    {
+      "word": "واجب",
+      "morphemes": [
+        "واجب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "واجب",
+      "camel": "واجب"
+    },
+    {
+      "word": "وندب",
+      "morphemes": [
+        "و",
+        "ندب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "وندب",
+      "camel": "و+ندب"
+    },
+    {
+      "word": "فالواجب",
+      "morphemes": [
+        "ف",
+        "ال",
+        "واجب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ف+ال+واجب",
+      "camel": "ف+ال+واجب"
+    },
+    {
+      "word": "من",
+      "morphemes": [
+        "من"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "من",
+      "camel": "من"
+    },
+    {
+      "word": "الوضوء",
+      "morphemes": [
+        "ال",
+        "وضوء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+وضوء",
+      "camel": "ال+وضوء"
+    },
+    {
+      "word": "ما",
+      "morphemes": [
+        "ما"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ما",
+      "camel": "ما"
+    },
+    {
+      "word": "كان",
+      "morphemes": [
+        "كان"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كان",
+      "camel": "كان"
+    },
+    {
+      "word": "لصلاة",
+      "morphemes": [
+        "ل",
+        "صلاة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+صلاة",
+      "camel": "ل+صلاة"
+    },
+    {
+      "word": "واجبة",
+      "morphemes": [
+        "واجبة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "و+اجبة",
+      "camel": "واجبة"
+    },
+    {
+      "word": "طواف",
+      "morphemes": [
+        "طواف"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "طواف",
+      "camel": "طواف"
+    },
+    {
+      "word": "لمس",
+      "morphemes": [
+        "ل",
+        "مس"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "لمس",
+      "camel": "ل+مس"
+    },
+    {
+      "word": "كتابة",
+      "morphemes": [
+        "كتابة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كتابة",
+      "camel": "كتابة"
+    },
+    {
+      "word": "القرآن",
+      "morphemes": [
+        "ال",
+        "قرآن"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+قرآن",
+      "camel": "ال+قرآن"
+    },
+    {
+      "word": "وجب",
+      "morphemes": [
+        "وجب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "وجب",
+      "camel": "و+جب"
+    },
+    {
+      "word": "والمندوب",
+      "morphemes": [
+        "و",
+        "ال",
+        "مندوب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+مندوب",
+      "camel": "و+ال+مندوب"
+    },
+    {
+      "word": "عداه",
+      "morphemes": [
+        "عدا",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "عداه",
+      "camel": "عداه"
+    },
+    {
+      "word": "والواجب",
+      "morphemes": [
+        "و",
+        "ال",
+        "واجب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+واجب",
+      "camel": "و+ال+واجب"
+    },
+    {
+      "word": "الثلاثة",
+      "morphemes": [
+        "ال",
+        "ثلاثة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+ثلاثة",
+      "camel": "ال+ثلاثة"
+    },
+    {
+      "word": "لدخول",
+      "morphemes": [
+        "ل",
+        "دخول"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+دخول",
+      "camel": "ل+دخول"
+    },
+    {
+      "word": "المساجد",
+      "morphemes": [
+        "ال",
+        "مساجد"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مساجد",
+      "camel": "ال+مساجد"
+    },
+    {
+      "word": "لقرائة",
+      "morphemes": [
+        "ل",
+        "قرائة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+قرائة",
+      "camel": "لقرائة"
+    },
+    {
+      "word": "العزائم",
+      "morphemes": [
+        "ال",
+        "عزائم"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+عزائم",
+      "camel": "ال+عزائم"
+    },
+    {
+      "word": "و",
+      "morphemes": [
+        "و"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "و",
+      "camel": "و"
+    },
+    {
+      "word": "قد",
+      "morphemes": [
+        "قد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "قد",
+      "camel": "قد"
+    },
+    {
+      "word": "يجب",
+      "morphemes": [
+        "يجب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يجب",
+      "camel": "يجب"
+    },
+    {
+      "word": "بقي",
+      "morphemes": [
+        "بقي"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "بقي",
+      "camel": "بقي"
+    },
+    {
+      "word": "لطلوع",
+      "morphemes": [
+        "ل",
+        "طلوع"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+طلوع",
+      "camel": "ل+طلوع"
+    },
+    {
+      "word": "الفجر",
+      "morphemes": [
+        "ال",
+        "فجر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+فجر",
+      "camel": "ال+فجر"
+    },
+    {
+      "word": "يوم",
+      "morphemes": [
+        "يوم"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يوم",
+      "camel": "يوم"
+    },
+    {
+      "word": "صومه",
+      "morphemes": [
+        "صوم",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "صومه",
+      "camel": "صومه"
+    },
+    {
+      "word": "بقدر",
+      "morphemes": [
+        "ب",
+        "قدر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "بقدر",
+      "camel": "ب+قدر"
+    },
+    {
+      "word": "يغتسل",
+      "morphemes": [
+        "يغتسل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يغتسل",
+      "camel": "يغتسل"
+    },
+    {
+      "word": "الجنب",
+      "morphemes": [
+        "ال",
+        "جنب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+جنب",
+      "camel": "ال+جنب"
+    },
+    {
+      "word": "ولصوم",
+      "morphemes": [
+        "و",
+        "ل",
+        "صوم"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+لصوم",
+      "camel": "و+ل+صوم"
+    },
+    {
+      "word": "المستحاضة",
+      "morphemes": [
+        "ال",
+        "مستحاضة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مستحاضة",
+      "camel": "المستحاضة"
+    },
+    {
+      "word": "غمس",
+      "morphemes": [
+        "غمس"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "غمس",
+      "camel": "غمس"
+    },
+    {
+      "word": "دمها",
+      "morphemes": [
+        "دم",
+        "ها"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "دمها",
+      "camel": "دمها"
+    },
+    {
+      "word": "القطنة",
+      "morphemes": [
+        "ال",
+        "قطنة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+قطنة",
+      "camel": "القطنة"
+    },
+    {
+      "word": "عند",
+      "morphemes": [
+        "عند"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "عند",
+      "camel": "عند"
+    },
+    {
+      "word": "تضيق",
+      "morphemes": [
+        "تضيق"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تضيق",
+      "camel": "تضيق"
+    },
+    {
+      "word": "وقتها",
+      "morphemes": [
+        "وقت",
+        "ها"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "و+قتها",
+      "camel": "وقتها"
+    },
+    {
+      "word": "المسجدين",
+      "morphemes": [
+        "ال",
+        "مسجدين"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مسجدين",
+      "camel": "ال+مسجدين"
+    },
+    {
+      "word": "ليخرج",
+      "morphemes": [
+        "ل",
+        "يخرج"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+يخرج",
+      "camel": "ل+يخرج"
+    },
+    {
+      "word": "به",
+      "morphemes": [
+        "ب",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "به",
+      "camel": "به"
+    },
+    {
+      "word": "تجب",
+      "morphemes": [
+        "تجب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تجب",
+      "camel": "تجب"
+    },
+    {
+      "word": "بنذر",
+      "morphemes": [
+        "ب",
+        "نذر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "بنذر",
+      "camel": "ب+نذر"
+    },
+    {
+      "word": "وشبهه",
+      "morphemes": [
+        "و",
+        "شبه",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "و+شبهه",
+      "camel": "وشبهه"
+    },
+    {
+      "word": "الركن",
+      "morphemes": [
+        "ال",
+        "ركن"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+ركن",
+      "camel": "ال+ركن"
+    },
+    {
+      "word": "المياه",
+      "morphemes": [
+        "ال",
+        "مياه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مياه",
+      "camel": "ال+مياه"
+    },
+    {
+      "word": "فيه",
+      "morphemes": [
+        "في",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "فيه",
+      "camel": "فيه"
+    },
+    {
+      "word": "الماء",
+      "morphemes": [
+        "ال",
+        "ماء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+ماء",
+      "camel": "ال+ماء"
+    },
+    {
+      "word": "المطلق",
+      "morphemes": [
+        "ال",
+        "مطلق"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مطلق",
+      "camel": "ال+مطلق"
+    },
+    {
+      "word": "هذا",
+      "morphemes": [
+        "هذا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "هذا",
+      "camel": "هذا"
+    },
+    {
+      "word": "الكتاب",
+      "morphemes": [
+        "ال",
+        "كتاب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+كتاب",
+      "camel": "ال+كتاب"
+    },
+    {
+      "word": "يعتمد",
+      "morphemes": [
+        "يعتمد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يعتمد",
+      "camel": "يعتمد"
+    },
+    {
+      "word": "هو",
+      "morphemes": [
+        "هو"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "هو",
+      "camel": "هو"
+    },
+    {
+      "word": "كل",
+      "morphemes": [
+        "كل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كل",
+      "camel": "كل"
+    },
+    {
+      "word": "يستحق",
+      "morphemes": [
+        "يستحق"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يستحق",
+      "camel": "يستحق"
+    },
+    {
+      "word": "عليه",
+      "morphemes": [
+        "علي",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "عليه",
+      "camel": "عليه"
+    },
+    {
+      "word": "غير",
+      "morphemes": [
+        "غير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "غير",
+      "camel": "غير"
+    },
+    {
+      "word": "وكله",
+      "morphemes": [
+        "و",
+        "كل",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "وكله",
+      "camel": "وكله"
+    },
+    {
+      "word": "طاهر",
+      "morphemes": [
+        "طاهر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "طاهر",
+      "camel": "طاهر"
+    },
+    {
+      "word": "مزيل",
+      "morphemes": [
+        "مزيل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مزيل",
+      "camel": "مزيل"
+    },
+    {
+      "word": "والخبث",
+      "morphemes": [
+        "و",
+        "ال",
+        "خبث"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+خبث",
+      "camel": "و+ال+خبث"
+    },
+    {
+      "word": "وباعتبار",
+      "morphemes": [
+        "و",
+        "ب",
+        "اعتبار"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ب+اعتبار",
+      "camel": "و+ب+اعتبار"
+    },
+    {
+      "word": "وقوع",
+      "morphemes": [
+        "وقوع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "وقوع",
+      "camel": "وقوع"
+    },
+    {
+      "word": "النجاسة",
+      "morphemes": [
+        "ال",
+        "نجاسة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+نجاسة",
+      "camel": "ال+نجاسة"
+    },
+    {
+      "word": "جار",
+      "morphemes": [
+        "جار"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "جار",
+      "camel": "جار"
+    },
+    {
+      "word": "ومحقون",
+      "morphemes": [
+        "و",
+        "محقون"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+محقون",
+      "camel": "و+محقون"
+    },
+    {
+      "word": "وماء",
+      "morphemes": [
+        "و",
+        "ماء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "وماء",
+      "camel": "و+ماء"
+    },
+    {
+      "word": "بئر",
+      "morphemes": [
+        "بئر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "بئر",
+      "camel": "بئر"
+    },
+    {
+      "word": "الجاري",
+      "morphemes": [
+        "ال",
+        "جاري"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+جاري",
+      "camel": "ال+جاري"
+    },
+    {
+      "word": "فلا",
+      "morphemes": [
+        "ف",
+        "لا"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "فلا",
+      "camel": "فلا"
+    },
+    {
+      "word": "ينجس",
+      "morphemes": [
+        "ينجس"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ينجس",
+      "camel": "ينجس"
+    },
+    {
+      "word": "باستيلاء",
+      "morphemes": [
+        "ب",
+        "استيلاء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+استيلاء",
+      "camel": "ب+استيلاء"
+    },
+    {
+      "word": "ويطهر",
+      "morphemes": [
+        "و",
+        "يطهر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+يطهر",
+      "camel": "و+يطهر"
+    },
+    {
+      "word": "بكثرة",
+      "morphemes": [
+        "ب",
+        "كثرة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+كثرة",
+      "camel": "ب+كثرة"
+    },
+    {
+      "word": "الطاهر",
+      "morphemes": [
+        "ال",
+        "طاهر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+طاهر",
+      "camel": "ال+طاهر"
+    },
+    {
+      "word": "متدافعا",
+      "morphemes": [
+        "متدافعا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "متدافعا",
+      "camel": "متدافعا"
+    },
+    {
+      "word": "يزول",
+      "morphemes": [
+        "يزول"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يزول",
+      "camel": "يزول"
+    },
+    {
+      "word": "تغيره",
+      "morphemes": [
+        "تغير",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "تغير+ه",
+      "camel": "تغيره"
+    },
+    {
+      "word": "ويلحق",
+      "morphemes": [
+        "و",
+        "يلحق"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+يلحق",
+      "camel": "و+يلحق"
+    },
+    {
+      "word": "بحكمه",
+      "morphemes": [
+        "ب",
+        "حكم",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "ب+حكمه",
+      "camel": "بحكمه"
+    },
+    {
+      "word": "ماء",
+      "morphemes": [
+        "ماء"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ماء",
+      "camel": "ماء"
+    },
+    {
+      "word": "الحمام",
+      "morphemes": [
+        "ال",
+        "حمام"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+حمام",
+      "camel": "ال+حمام"
+    },
+    {
+      "word": "مادة",
+      "morphemes": [
+        "مادة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مادة",
+      "camel": "مادة"
+    },
+    {
+      "word": "لو",
+      "morphemes": [
+        "لو"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "لو",
+      "camel": "لو"
+    },
+    {
+      "word": "مازجه",
+      "morphemes": [
+        "مازج",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "مازج+ه",
+      "camel": "مازجه"
+    },
+    {
+      "word": "فغيره",
+      "morphemes": [
+        "ف",
+        "غير",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "ف+غيره",
+      "camel": "فغيره"
+    },
+    {
+      "word": "تغير",
+      "morphemes": [
+        "تغير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تغير",
+      "camel": "تغير"
+    },
+    {
+      "word": "قبل",
+      "morphemes": [
+        "قبل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "قبل",
+      "camel": "قبل"
+    },
+    {
+      "word": "نفسه",
+      "morphemes": [
+        "نفس",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "نفسه",
+      "camel": "نفسه"
+    },
+    {
+      "word": "لم",
+      "morphemes": [
+        "لم"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "لم",
+      "camel": "لم"
+    },
+    {
+      "word": "يخرج",
+      "morphemes": [
+        "يخرج"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يخرج",
+      "camel": "يخرج"
+    },
+    {
+      "word": "عن",
+      "morphemes": [
+        "عن"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "عن",
+      "camel": "عن"
+    },
+    {
+      "word": "كونه",
+      "morphemes": [
+        "كون",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "كونه",
+      "camel": "كونه"
+    },
+    {
+      "word": "مطهرا",
+      "morphemes": [
+        "مطهرا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مطهرا",
+      "camel": "مطهرا"
+    },
+    {
+      "word": "دام",
+      "morphemes": [
+        "دام"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دام",
+      "camel": "دام"
+    },
+    {
+      "word": "باقيا",
+      "morphemes": [
+        "باقيا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ب+اقيا",
+      "camel": "باقيا"
+    },
+    {
+      "word": "المحقون",
+      "morphemes": [
+        "ال",
+        "محقون"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+محقون",
+      "camel": "ال+محقون"
+    },
+    {
+      "word": "فما",
+      "morphemes": [
+        "ف",
+        "ما"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "فما",
+      "camel": "ف+ما"
+    },
+    {
+      "word": "منه",
+      "morphemes": [
+        "من",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "منه",
+      "camel": "منه"
+    },
+    {
+      "word": "دون",
+      "morphemes": [
+        "دون"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دون",
+      "camel": "دون"
+    },
+    {
+      "word": "الكر",
+      "morphemes": [
+        "ال",
+        "كر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "الكر",
+      "camel": "ال+كر"
+    },
+    {
+      "word": "بملاقاة",
+      "morphemes": [
+        "ب",
+        "ملاقاة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+ملاقاة",
+      "camel": "ب+ملاقاة"
+    },
+    {
+      "word": "كر",
+      "morphemes": [
+        "كر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كر",
+      "camel": "كر"
+    },
+    {
+      "word": "زاد",
+      "morphemes": [
+        "زاد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "زاد",
+      "camel": "زاد"
+    },
+    {
+      "word": "دفعة",
+      "morphemes": [
+        "دفعة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دفعة",
+      "camel": "دفعة"
+    },
+    {
+      "word": "لا",
+      "morphemes": [
+        "لا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "لا",
+      "camel": "لا"
+    },
+    {
+      "word": "يطهر",
+      "morphemes": [
+        "يطهر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يطهر",
+      "camel": "يطهر"
+    },
+    {
+      "word": "كرا",
+      "morphemes": [
+        "كرا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كرا",
+      "camel": "كرا"
+    },
+    {
+      "word": "فصاعدا",
+      "morphemes": [
+        "ف",
+        "صاعدا"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ف+صاعدا",
+      "camel": "ف+صاعدا"
+    },
+    {
+      "word": "فكر",
+      "morphemes": [
+        "ف",
+        "كر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "فكر",
+      "camel": "فكر"
+    },
+    {
+      "word": "التغير",
+      "morphemes": [
+        "ال",
+        "تغير"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+تغير",
+      "camel": "ال+تغير"
+    },
+    {
+      "word": "بزوال",
+      "morphemes": [
+        "ب",
+        "زوال"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+زوال",
+      "camel": "ب+زوال"
+    },
+    {
+      "word": "بتصفيق",
+      "morphemes": [
+        "ب",
+        "تصفيق"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+تصفيق",
+      "camel": "ب+تصفيق"
+    },
+    {
+      "word": "الرياح",
+      "morphemes": [
+        "ال",
+        "رياح"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+رياح",
+      "camel": "ال+رياح"
+    },
+    {
+      "word": "بوقوع",
+      "morphemes": [
+        "ب",
+        "وقوع"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+وقوع",
+      "camel": "ب+وقوع"
+    },
+    {
+      "word": "طاهرة",
+      "morphemes": [
+        "طاهرة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "طاهرة",
+      "camel": "طاهرة"
+    },
+    {
+      "word": "تزيل",
+      "morphemes": [
+        "تزيل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تزيل",
+      "camel": "تزيل"
+    },
+    {
+      "word": "عنه",
+      "morphemes": [
+        "عن",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "عنه",
+      "camel": "عنه"
+    },
+    {
+      "word": "والكر",
+      "morphemes": [
+        "و",
+        "ال",
+        "كر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+الكر",
+      "camel": "و+ال+كر"
+    },
+    {
+      "word": "ومائتا",
+      "morphemes": [
+        "و",
+        "مائتا"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+مائتا",
+      "camel": "و+مائتا"
+    },
+    {
+      "word": "رطل",
+      "morphemes": [
+        "رطل"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "رطل",
+      "camel": "رطل"
+    },
+    {
+      "word": "بالعراقي",
+      "morphemes": [
+        "ب",
+        "ال",
+        "عراقي"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+ال+عراق+ي",
+      "camel": "ب+ال+عراقي"
+    },
+    {
+      "word": "طوله",
+      "morphemes": [
+        "طول",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "طوله",
+      "camel": "طوله"
+    },
+    {
+      "word": "وعرضه",
+      "morphemes": [
+        "و",
+        "عرض",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "و+عرضه",
+      "camel": "وعرضه"
+    },
+    {
+      "word": "وعمقه",
+      "morphemes": [
+        "و",
+        "عمق",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "و+عمقه",
+      "camel": "وعمقه"
+    },
+    {
+      "word": "ثلاثة",
+      "morphemes": [
+        "ثلاثة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثلاثة",
+      "camel": "ثلاثة"
+    },
+    {
+      "word": "ونصفا",
+      "morphemes": [
+        "و",
+        "نصفا"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+نصفا",
+      "camel": "و+نصفا"
+    },
+    {
+      "word": "ويستوي",
+      "morphemes": [
+        "و",
+        "يستوي"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+يستو+ي",
+      "camel": "و+يستوي"
+    },
+    {
+      "word": "الحكم",
+      "morphemes": [
+        "ال",
+        "حكم"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+حكم",
+      "camel": "ال+حكم"
+    },
+    {
+      "word": "مياه",
+      "morphemes": [
+        "مياه"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مياه",
+      "camel": "مياه"
+    },
+    {
+      "word": "الغدران",
+      "morphemes": [
+        "ال",
+        "غدران"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+غدران",
+      "camel": "ال+غدران"
+    },
+    {
+      "word": "والحياض",
+      "morphemes": [
+        "و",
+        "ال",
+        "حياض"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+حياض",
+      "camel": "و+ال+حياض"
+    },
+    {
+      "word": "البئر",
+      "morphemes": [
+        "ال",
+        "بئر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+بئر",
+      "camel": "ال+بئر"
+    },
+    {
+      "word": "بتغيره",
+      "morphemes": [
+        "ب",
+        "تغير",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "ب+تغير+ه",
+      "camel": "بتغيره"
+    },
+    {
+      "word": "بالنجاسة",
+      "morphemes": [
+        "ب",
+        "ال",
+        "نجاسة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+ال+نجاسة",
+      "camel": "ب+ال+نجاسة"
+    },
+    {
+      "word": "وهل",
+      "morphemes": [
+        "و",
+        "هل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "وهل",
+      "camel": "وهل"
+    },
+    {
+      "word": "بالملاقاة",
+      "morphemes": [
+        "ب",
+        "ال",
+        "ملاقاة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+ال+ملاقاة",
+      "camel": "ب+ال+ملاقاة"
+    },
+    {
+      "word": "تردد",
+      "morphemes": [
+        "تردد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تردد",
+      "camel": "تردد"
+    },
+    {
+      "word": "التنجيس",
+      "morphemes": [
+        "ال",
+        "تنجيس"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+تنجيس",
+      "camel": "ال+تنجيس"
+    },
+    {
+      "word": "وطريق",
+      "morphemes": [
+        "و",
+        "طريق"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+طريق",
+      "camel": "و+طريق"
+    },
+    {
+      "word": "تطهيره",
+      "morphemes": [
+        "تطهير",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "تطهير+ه",
+      "camel": "تطهيره"
+    },
+    {
+      "word": "بنزح",
+      "morphemes": [
+        "ب",
+        "نزح"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "بنزح",
+      "camel": "ب+نزح"
+    },
+    {
+      "word": "جميعه",
+      "morphemes": [
+        "جميع",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "جميع+ه",
+      "camel": "جميعه"
+    },
+    {
+      "word": "وقع",
+      "morphemes": [
+        "وقع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "وقع",
+      "camel": "وقع"
+    },
+    {
+      "word": "فيها",
+      "morphemes": [
+        "في",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "فيها",
+      "camel": "فيها"
+    },
+    {
+      "word": "مسكر",
+      "morphemes": [
+        "مسكر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مسكر",
+      "camel": "مسكر"
+    },
+    {
+      "word": "فقاع",
+      "morphemes": [
+        "فقاع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "فقاع",
+      "camel": "فقاع"
+    },
+    {
+      "word": "مني",
+      "morphemes": [
+        "مني"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مني",
+      "camel": "مني"
+    },
+    {
+      "word": "الدماء",
+      "morphemes": [
+        "ال",
+        "دماء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+دماء",
+      "camel": "ال+دماء"
+    },
+    {
+      "word": "قول",
+      "morphemes": [
+        "قول"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "قول",
+      "camel": "قول"
+    },
+    {
+      "word": "مشهور",
+      "morphemes": [
+        "مشهور"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مشهور",
+      "camel": "مشهور"
+    },
+    {
+      "word": "مات",
+      "morphemes": [
+        "مات"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مات",
+      "camel": "مات"
+    },
+    {
+      "word": "بعير",
+      "morphemes": [
+        "بعير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "بعير",
+      "camel": "بعير"
+    },
+    {
+      "word": "ثور",
+      "morphemes": [
+        "ثور"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثور",
+      "camel": "ثور"
+    },
+    {
+      "word": "تعذر",
+      "morphemes": [
+        "تعذر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تعذر",
+      "camel": "تعذر"
+    },
+    {
+      "word": "استيعاب",
+      "morphemes": [
+        "استيعاب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "استيعاب",
+      "camel": "استيعاب"
+    },
+    {
+      "word": "مائها",
+      "morphemes": [
+        "مائ",
+        "ها"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "مائ+ها",
+      "camel": "مائها"
+    },
+    {
+      "word": "تراوح",
+      "morphemes": [
+        "تراوح"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "تراوح",
+      "camel": "تراوح"
+    },
+    {
+      "word": "عليها",
+      "morphemes": [
+        "علي",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "علي+ها",
+      "camel": "عليها"
+    },
+    {
+      "word": "رجال",
+      "morphemes": [
+        "رجال"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "رجال",
+      "camel": "رجال"
+    },
+    {
+      "word": "يوما",
+      "morphemes": [
+        "يوما"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يوما",
+      "camel": "يوما"
+    },
+    {
+      "word": "الليل",
+      "morphemes": [
+        "ال",
+        "ليل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+ليل",
+      "camel": "ال+ليل"
+    },
+    {
+      "word": "وبنزح",
+      "morphemes": [
+        "و",
+        "ب",
+        "نزح"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+بنزح",
+      "camel": "و+ب+نزح"
+    },
+    {
+      "word": "دابة",
+      "morphemes": [
+        "دابة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دابة",
+      "camel": "دابة"
+    },
+    {
+      "word": "حمار",
+      "morphemes": [
+        "حمار"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "حمار",
+      "camel": "حمار"
+    },
+    {
+      "word": "بقرة",
+      "morphemes": [
+        "بقرة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "بقرة",
+      "camel": "بقرة"
+    },
+    {
+      "word": "سبعين",
+      "morphemes": [
+        "سبعين"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "سبعين",
+      "camel": "سبعين"
+    },
+    {
+      "word": "خمسين",
+      "morphemes": [
+        "خمسين"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "خمسين",
+      "camel": "خمسين"
+    },
+    {
+      "word": "عذرة",
+      "morphemes": [
+        "عذرة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "عذرة",
+      "camel": "عذرة"
+    },
+    {
+      "word": "يابسة",
+      "morphemes": [
+        "يابسة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يابسة",
+      "camel": "يابسة"
+    },
+    {
+      "word": "والمروي",
+      "morphemes": [
+        "و",
+        "ال",
+        "مروي"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+مروي",
+      "camel": "و+ال+مروي"
+    },
+    {
+      "word": "خمسون",
+      "morphemes": [
+        "خمسون"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "خمسون",
+      "camel": "خمسون"
+    },
+    {
+      "word": "كثير",
+      "morphemes": [
+        "كثير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كثير",
+      "camel": "كثير"
+    },
+    {
+      "word": "الدم",
+      "morphemes": [
+        "ال",
+        "دم"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "الدم",
+      "camel": "ال+دم"
+    },
+    {
+      "word": "كذبح",
+      "morphemes": [
+        "ك",
+        "ذبح"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "كذبح",
+      "camel": "ك+ذبح"
+    },
+    {
+      "word": "الشاة",
+      "morphemes": [
+        "ال",
+        "شاة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+شاة",
+      "camel": "ال+شاة"
+    },
+    {
+      "word": "ثلاثين",
+      "morphemes": [
+        "ثلاثين"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثلاثين",
+      "camel": "ثلاثين"
+    },
+    {
+      "word": "ثعلب",
+      "morphemes": [
+        "ثعلب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثعلب",
+      "camel": "ثعلب"
+    },
+    {
+      "word": "خنزير",
+      "morphemes": [
+        "خنزير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "خنزير",
+      "camel": "خنزير"
+    },
+    {
+      "word": "سنور",
+      "morphemes": [
+        "سنور"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "سنور",
+      "camel": "سنور"
+    },
+    {
+      "word": "كلب",
+      "morphemes": [
+        "كلب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "كلب",
+      "camel": "كلب"
+    },
+    {
+      "word": "ولبول",
+      "morphemes": [
+        "و",
+        "ل",
+        "بول"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+لبول",
+      "camel": "و+ل+بول"
+    },
+    {
+      "word": "الرجل",
+      "morphemes": [
+        "ال",
+        "رجل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+رجل",
+      "camel": "ال+رجل"
+    },
+    {
+      "word": "عشر",
+      "morphemes": [
+        "عشر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "عشر",
+      "camel": "عشر"
+    },
+    {
+      "word": "الجامدة",
+      "morphemes": [
+        "ال",
+        "جامدة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+جامدة",
+      "camel": "ال+جامدة"
+    },
+    {
+      "word": "وقليل",
+      "morphemes": [
+        "و",
+        "قليل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+قليل",
+      "camel": "و+قليل"
+    },
+    {
+      "word": "كدم",
+      "morphemes": [
+        "ك",
+        "دم"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "كدم",
+      "camel": "كدم"
+    },
+    {
+      "word": "الطير",
+      "morphemes": [
+        "ال",
+        "طير"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+طير",
+      "camel": "ال+طير"
+    },
+    {
+      "word": "والرعاف",
+      "morphemes": [
+        "و",
+        "ال",
+        "رعاف"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+رعاف",
+      "camel": "و+ال+رعاف"
+    },
+    {
+      "word": "اليسير",
+      "morphemes": [
+        "ال",
+        "يسير"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+يسير",
+      "camel": "ال+يسير"
+    },
+    {
+      "word": "دلاء",
+      "morphemes": [
+        "دلاء"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دلاء",
+      "camel": "دلاء"
+    },
+    {
+      "word": "يسيرة",
+      "morphemes": [
+        "يسيرة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يسيرة",
+      "camel": "يسيرة"
+    },
+    {
+      "word": "سبع",
+      "morphemes": [
+        "سبع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "سبع",
+      "camel": "سبع"
+    },
+    {
+      "word": "لموت",
+      "morphemes": [
+        "ل",
+        "موت"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "لموت",
+      "camel": "ل+موت"
+    },
+    {
+      "word": "الصبي",
+      "morphemes": [
+        "ال",
+        "صبي"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+صبي",
+      "camel": "ال+صبي"
+    },
+    {
+      "word": "الذي",
+      "morphemes": [
+        "الذي"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "الذي",
+      "camel": "الذي"
+    },
+    {
+      "word": "يبلغ",
+      "morphemes": [
+        "يبلغ"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يبلغ",
+      "camel": "يبلغ"
+    },
+    {
+      "word": "ولاغتسال",
+      "morphemes": [
+        "و",
+        "ل",
+        "اغتسال"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ل+اغتسال",
+      "camel": "و+ل+اغتسال"
+    },
+    {
+      "word": "ولوقوع",
+      "morphemes": [
+        "و",
+        "ل",
+        "وقوع"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ل+وقوع",
+      "camel": "و+ل+وقوع"
+    },
+    {
+      "word": "الكلب",
+      "morphemes": [
+        "ال",
+        "كلب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+كلب",
+      "camel": "ال+كلب"
+    },
+    {
+      "word": "وخروجه",
+      "morphemes": [
+        "و",
+        "خروج",
+        "ه"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "و+خروج+ه",
+      "camel": "وخروجه"
+    },
+    {
+      "word": "حيا",
+      "morphemes": [
+        "حيا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "حيا",
+      "camel": "حيا"
+    },
+    {
+      "word": "خمس",
+      "morphemes": [
+        "خمس"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "خمس",
+      "camel": "خمس"
+    },
+    {
+      "word": "لذرق",
+      "morphemes": [
+        "ل",
+        "ذرق"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "لذرق",
+      "camel": "ل+ذرق"
+    },
+    {
+      "word": "الدجاج",
+      "morphemes": [
+        "ال",
+        "دجاج"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+دجاج",
+      "camel": "ال+دجاج"
+    },
+    {
+      "word": "الجلال",
+      "morphemes": [
+        "ال",
+        "جلال"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+جلال",
+      "camel": "ال+جلال"
+    },
+    {
+      "word": "ثلاث",
+      "morphemes": [
+        "ثلاث"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثلاث",
+      "camel": "ثلاث"
+    },
+    {
+      "word": "الحية",
+      "morphemes": [
+        "ال",
+        "حية"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+حية",
+      "camel": "ال+حية"
+    },
+    {
+      "word": "دلو",
+      "morphemes": [
+        "دلو"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دلو",
+      "camel": "دلو"
+    },
+    {
+      "word": "العصفور",
+      "morphemes": [
+        "ال",
+        "عصفور"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+عصفور",
+      "camel": "ال+عصفور"
+    },
+    {
+      "word": "يغتذ",
+      "morphemes": [
+        "يغتذ"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يغتذ",
+      "camel": "يغتذ"
+    },
+    {
+      "word": "بالطعام",
+      "morphemes": [
+        "ب",
+        "ال",
+        "طعام"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ب+ال+طعام",
+      "camel": "ب+ال+طعام"
+    },
+    {
+      "word": "المطر",
+      "morphemes": [
+        "ال",
+        "مطر"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+مطر",
+      "camel": "ال+مطر"
+    },
+    {
+      "word": "البول",
+      "morphemes": [
+        "ال",
+        "بول"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+بول",
+      "camel": "ال+بول"
+    },
+    {
+      "word": "والعذرة",
+      "morphemes": [
+        "و",
+        "ال",
+        "عذرة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+عذرة",
+      "camel": "و+ال+عذرة"
+    },
+    {
+      "word": "وخرء",
+      "morphemes": [
+        "و",
+        "خرء"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "وخرء",
+      "camel": "و+خرء"
+    },
+    {
+      "word": "الكلاب",
+      "morphemes": [
+        "ال",
+        "كلاب"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+كلاب",
+      "camel": "ال+كلاب"
+    },
+    {
+      "word": "ثلاثون",
+      "morphemes": [
+        "ثلاثون"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ثلاثون",
+      "camel": "ثلاثون"
+    },
+    {
+      "word": "دلوا",
+      "morphemes": [
+        "دلوا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "دلوا",
+      "camel": "دلوا"
+    },
+    {
+      "word": "والدلو",
+      "morphemes": [
+        "و",
+        "ال",
+        "دلو"
+      ],
+      "affixes": [
+        "پيشوند",
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "و+ال+دلو",
+      "camel": "و+ال+دلو"
+    },
+    {
+      "word": "التي",
+      "morphemes": [
+        "التي"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "التي",
+      "camel": "التي"
+    },
+    {
+      "word": "ينزح",
+      "morphemes": [
+        "ينزح"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "ينزح",
+      "camel": "ينزح"
+    },
+    {
+      "word": "بها",
+      "morphemes": [
+        "ب",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "بها",
+      "camel": "بها"
+    },
+    {
+      "word": "العادة",
+      "morphemes": [
+        "ال",
+        "عادة"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+عادة",
+      "camel": "ال+عادة"
+    },
+    {
+      "word": "باستعمالها",
+      "morphemes": [
+        "ب",
+        "استعمال",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "ب+استعمال+ها",
+      "camel": "باستعمالها"
+    },
+    {
+      "word": "فروع",
+      "morphemes": [
+        "فروع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "فروع",
+      "camel": "ف+روع"
+    },
+    {
+      "word": "حكم",
+      "morphemes": [
+        "حكم"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "حكم",
+      "camel": "حكم"
+    },
+    {
+      "word": "صغير",
+      "morphemes": [
+        "صغير"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "صغير",
+      "camel": "صغير"
+    },
+    {
+      "word": "الحيوان",
+      "morphemes": [
+        "ال",
+        "حيوان"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+حيوان",
+      "camel": "ال+حيوان"
+    },
+    {
+      "word": "النزح",
+      "morphemes": [
+        "ال",
+        "نزح"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+نزح",
+      "camel": "ال+نزح"
+    },
+    {
+      "word": "كبيره",
+      "morphemes": [
+        "كبير",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "كبير+ه",
+      "camel": "كبيره"
+    },
+    {
+      "word": "الثاني",
+      "morphemes": [
+        "ال",
+        "ثاني"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+ثاني",
+      "camel": "ال+ثاني"
+    },
+    {
+      "word": "اختلاف",
+      "morphemes": [
+        "اختلاف"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "اختلاف",
+      "camel": "اختلاف"
+    },
+    {
+      "word": "موجب",
+      "morphemes": [
+        "موجب"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "موجب",
+      "camel": "موجب"
+    },
+    {
+      "word": "لتضاعف",
+      "morphemes": [
+        "ل",
+        "تضاعف"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ل+تضاعف",
+      "camel": "ل+تضاعف"
+    },
+    {
+      "word": "تضاعفه",
+      "morphemes": [
+        "تضاعف",
+        "ه"
+      ],
+      "affixes": [
+        "هسته",
+        "پسوند"
+      ],
+      "d3lite": "تضاعف+ه",
+      "camel": "تضاعفه"
+    },
+    {
+      "word": "مع",
+      "morphemes": [
+        "مع"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مع",
+      "camel": "مع"
+    },
+    {
+      "word": "التماثل",
+      "morphemes": [
+        "ال",
+        "تماثل"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+تماثل",
+      "camel": "ال+تماثل"
+    },
+    {
+      "word": "التضعيف",
+      "morphemes": [
+        "ال",
+        "تضعيف"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "ال+تضعيف",
+      "camel": "ال+تضعيف"
+    },
+    {
+      "word": "يكون",
+      "morphemes": [
+        "يكون"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يكون",
+      "camel": "يكون"
+    },
+    {
+      "word": "بعضا",
+      "morphemes": [
+        "بعضا"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "بعضا",
+      "camel": "بعضا"
+    },
+    {
+      "word": "جملة",
+      "morphemes": [
+        "جملة"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "جملة",
+      "camel": "جملة"
+    },
+    {
+      "word": "لها",
+      "morphemes": [
+        "ل",
+        "ها"
+      ],
+      "affixes": [
+        "پيشوند",
+        "هسته"
+      ],
+      "d3lite": "لها",
+      "camel": "لها"
+    },
+    {
+      "word": "مقدر",
+      "morphemes": [
+        "مقدر"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "مقدر",
+      "camel": "مقدر"
+    },
+    {
+      "word": "يزيد",
+      "morphemes": [
+        "يزيد"
+      ],
+      "affixes": [
+        "هسته"
+      ],
+      "d3lite": "يزيد",
+      "camel": "يزيد"
+    }
+  ]
+}

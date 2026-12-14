@@ -1,0 +1,913 @@
+{
+  "meta": {
+    "created_at": "2026-12-14T20:36:13+00:00",
+    "counts_cache": "token_counts.jsonl",
+    "counts_cache_sha256": "00622fd013ac3ef62deb63192efa9c31cf5745dbfd51cc303c442e80fe8076d3",
+    "views": [
+      "aratoken_norm",
+      "raw"
+    ],
+    "bootstrap": {
+      "n_boot": 2000,
+      "ci": 0.95,
+      "seed": 20261025
+    },
+    "config_file": "config.yaml",
+    "price_only_tokenizers": [
+      "gemini"
+    ],
+    "unpriced_counted_tokenizers": [
+      "arabert",
+      "aratoken",
+      "aratoken_lep",
+      "camelbert"
+    ],
+    "notes": [
+      "Input tokens only, standard tier snapshot; excludes output tokens, cached-input and batch discounts, and taxes.",
+      "Local tokenizer counts exclude provider chat framing/template tokens; no provider-reported billed count was measured.",
+      "No cost ratio vs the local aratoken reference is computed (no per-token price). Token inflation vs aratoken is reported in COMPARISON.md and is not a price.",
+      "gemini price is snapshotted in config.yaml but no Gemini counts exist (no API key), so gemini has no cost row."
+    ]
+  },
+  "prices": {
+    "gemini": {
+      "input_usd_per_1m": 0.3,
+      "as_of": "2026-12-14",
+      "source": "Gemini 2.5 Flash standard paid input (text) USD 0.30/1M tokens, Google AI pricing page - https://ai.google.dev/gemini-api/docs/pricing (price snapshot only; no Gemini counts without an API key)"
+    },
+    "qwen3": {
+      "input_usd_per_1m": 0.18,
+      "as_of": "2026-12-14",
+      "source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    "o200k": {
+      "input_usd_per_1m": 0.4,
+      "as_of": "2026-12-14",
+      "source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    }
+  },
+  "rows": [
+    {
+      "tokenizer": "o200k",
+      "view": "aratoken_norm",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "words": 49987,
+      "tokens": 92751,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.8555024306319643,
+      "fertility_ci": [
+        1.8317109081602998,
+        1.8779193621769186
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.7422009722527858,
+      "cost_usd_per_1m_words_ci": [
+        0.73268436326412,
+        0.7511677448707674
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "words": 27500,
+      "tokens": 54691,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.9887636363636363,
+      "fertility_ci": [
+        1.958539184521856,
+        2.017938766191634
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.7955054545454545,
+      "cost_usd_per_1m_words_ci": [
+        0.7834156738087424,
+        0.8071755064766537
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "words": 10000,
+      "tokens": 17052,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.7052,
+      "fertility_ci": [
+        1.6887341265314029,
+        1.7225539962639558
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.68208,
+      "cost_usd_per_1m_words_ci": [
+        0.6754936506125612,
+        0.6890215985055823
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "words": 5000,
+      "tokens": 8525,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.705,
+      "fertility_ci": [
+        1.6814644202812994,
+        1.7297200873487988
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.682,
+      "cost_usd_per_1m_words_ci": [
+        0.6725857681125198,
+        0.6918880349395196
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "words": 7487,
+      "tokens": 12483,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.6672899692800855,
+      "fertility_ci": [
+        1.6447306992720137,
+        1.6910406884647178
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.6669159877120343,
+      "cost_usd_per_1m_words_ci": [
+        0.6578922797088055,
+        0.6764162753858871
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "raw",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "words": 50000,
+      "tokens": 118582,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.37164,
+      "fertility_ci": [
+        2.29037350881717,
+        2.4547566211152696
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.9486560000000002,
+      "cost_usd_per_1m_words_ci": [
+        0.916149403526868,
+        0.9819026484461079
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "words": 27500,
+      "tokens": 54337,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.9758909090909091,
+      "fertility_ci": [
+        1.94498679478499,
+        2.0062974663488107
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.7903563636363637,
+      "cost_usd_per_1m_words_ci": [
+        0.777994717913996,
+        0.8025189865395244
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "words": 10000,
+      "tokens": 17130,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.713,
+      "fertility_ci": [
+        1.6959374866962542,
+        1.7300377751073124
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.6852,
+      "cost_usd_per_1m_words_ci": [
+        0.6783749946785017,
+        0.692015110042925
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "words": 5000,
+      "tokens": 8525,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.705,
+      "fertility_ci": [
+        1.6806688303809756,
+        1.7282136992634762
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 0.682,
+      "cost_usd_per_1m_words_ci": [
+        0.6722675321523903,
+        0.6912854797053906
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "words": 7500,
+      "tokens": 38590,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 5.145333333333333,
+      "fertility_ci": [
+        5.07454507485989,
+        5.221501459318873
+      ],
+      "input_usd_per_1m_tokens": 0.4,
+      "cost_usd_per_1m_words": 2.0581333333333336,
+      "cost_usd_per_1m_words_ci": [
+        2.0298180299439563,
+        2.088600583727549
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "aratoken_norm",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "words": 49987,
+      "tokens": 111791,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.236401464380739,
+      "fertility_ci": [
+        2.2091116699691495,
+        2.263841302144472
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.402552263588533,
+      "cost_usd_per_1m_words_ci": [
+        0.3976401005944469,
+        0.40749143438600494
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "words": 27500,
+      "tokens": 66898,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.4326545454545454,
+      "fertility_ci": [
+        2.3981336114713416,
+        2.466206363980459
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.43787781818181815,
+      "cost_usd_per_1m_words_ci": [
+        0.4316640500648415,
+        0.4439171455164826
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "words": 10000,
+      "tokens": 20164,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.0164,
+      "fertility_ci": [
+        1.9963016074166453,
+        2.0374328669912494
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.362952,
+      "cost_usd_per_1m_words_ci": [
+        0.3593342893349961,
+        0.3667379160584249
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "words": 5000,
+      "tokens": 10141,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.0282,
+      "fertility_ci": [
+        1.999389691261775,
+        2.055993116604582
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.365076,
+      "cost_usd_per_1m_words_ci": [
+        0.3598901444271195,
+        0.37007876098882475
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "words": 7487,
+      "tokens": 14588,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 1.948443969547215,
+      "fertility_ci": [
+        1.9192464410993295,
+        1.9781695966121386
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.3507199145184987,
+      "cost_usd_per_1m_words_ci": [
+        0.3454643593978793,
+        0.35607052739018497
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "raw",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "words": 50000,
+      "tokens": 146556,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.93112,
+      "fertility_ci": [
+        2.82505725123746,
+        3.0482855076510567
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.5276016,
+      "cost_usd_per_1m_words_ci": [
+        0.5085103052227428,
+        0.5486913913771901
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "words": 27500,
+      "tokens": 66368,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.413381818181818,
+      "fertility_ci": [
+        2.3783601802360583,
+        2.4494846536598622
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.4344087272727272,
+      "cost_usd_per_1m_words_ci": [
+        0.4281048324424905,
+        0.4409072376587752
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "words": 10000,
+      "tokens": 20280,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.028,
+      "fertility_ci": [
+        2.007415387109205,
+        2.048646837897317
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.36504,
+      "cost_usd_per_1m_words_ci": [
+        0.3613347696796569,
+        0.36875643082151704
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "words": 5000,
+      "tokens": 10141,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 2.0282,
+      "fertility_ci": [
+        1.9999950436161777,
+        2.0586377882166453
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 0.365076,
+      "cost_usd_per_1m_words_ci": [
+        0.359999107850912,
+        0.37055480187899614
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    },
+    {
+      "tokenizer": "qwen3",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "words": 7500,
+      "tokens": 49767,
+      "unk": 0,
+      "unk_rate": 0.0,
+      "fertility": 6.6356,
+      "fertility_ci": [
+        6.556689397407319,
+        6.717473477903852
+      ],
+      "input_usd_per_1m_tokens": 0.18,
+      "cost_usd_per_1m_words": 1.194408,
+      "cost_usd_per_1m_words_ci": [
+        1.1802040915333174,
+        1.2091452260226931
+      ],
+      "price_as_of": "2026-12-14",
+      "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
+    }
+  ],
+  "cost_ratios": [
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "aratoken_norm",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5423763625190025,
+      "cost_ratio_ci": [
+        0.5397167345458155,
+        0.5450080973436704
+      ],
+      "diff_usd_per_word": -0.33964870866425273,
+      "test": {
+        "n": 1499,
+        "mean_diff": -0.3253670455766132,
+        "sd_diff": 0.06214387516234553,
+        "median_diff": -0.32285714285714295,
+        "q1_diff": -0.36174242424242437,
+        "q3_diff": -0.28246236559139787,
+        "dz": -5.2357057670867775,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 1499,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 1124250.0,
+        "z": -33.5354341993885,
+        "p": 1.46811346437756e-246,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.46811346437756e-245,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5258832011535687,
+      "cost_ratio_ci": [
+        0.5223217103062376,
+        0.529619968317881
+      ],
+      "diff_usd_per_word": -0.3161960731935356,
+      "test": {
+        "n": 129,
+        "mean_diff": -0.3165377441178998,
+        "sd_diff": 0.03319795901418868,
+        "median_diff": -0.3163636363636364,
+        "q1_diff": -0.3350000000000001,
+        "q3_diff": -0.29586206896551737,
+        "dz": -9.534855560928092,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 129,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 8385.0,
+        "z": -9.853956289171778,
+        "p": 6.589776681330968e-23,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.3179553362661937e-22,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5321252638986629,
+      "cost_ratio_ci": [
+        0.528846340312666,
+        0.5354813450005287
+      ],
+      "diff_usd_per_word": -0.319128,
+      "test": {
+        "n": 806,
+        "mean_diff": -0.32308916352347494,
+        "sd_diff": 0.06657032362749725,
+        "median_diff": -0.3183333333333334,
+        "q1_diff": -0.36390909090909096,
+        "q3_diff": -0.2748461538461539,
+        "dz": -4.853351251998738,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 806,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 325221.0,
+        "z": -24.594178994166384,
+        "p": 1.4579765771232425e-133,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.166381261698594e-132,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5353020527859237,
+      "cost_ratio_ci": [
+        0.5304765162163617,
+        0.5401296452655993
+      ],
+      "diff_usd_per_word": -0.3169240000000001,
+      "test": {
+        "n": 394,
+        "mean_diff": -0.3202606716045921,
+        "sd_diff": 0.06365344367733299,
+        "median_diff": -0.31419580419580423,
+        "q1_diff": -0.3583333333333334,
+        "q3_diff": -0.27595238095238095,
+        "dz": -5.03131728784435,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 394,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 77815.0,
+        "z": -17.20086533439115,
+        "p": 2.615954903234803e-66,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.5695729419408819e-65,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "aratoken_norm",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5504397432850011,
+      "cost_ratio_ci": [
+        0.5464910090015564,
+        0.5547173470707177
+      ],
+      "diff_usd_per_word": -0.3576276363636364,
+      "test": {
+        "n": 170,
+        "mean_diff": -0.3547015406823768,
+        "sd_diff": 0.04306407998361116,
+        "median_diff": -0.3490362863680942,
+        "q1_diff": -0.37582812500000007,
+        "q3_diff": -0.3301642276422765,
+        "dz": -8.236598594869903,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 170,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 14535.0,
+        "z": -11.307356260002202,
+        "p": 1.2067081278994729e-29,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 4.8268325115978915e-29,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "raw",
+      "scope": "all",
+      "stratum": "all",
+      "docs": 1499,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5561569209492165,
+      "cost_ratio_ci": [
+        0.5533689794502706,
+        0.5589304740737452
+      ],
+      "diff_usd_per_word": -0.4210544000000001,
+      "test": {
+        "n": 1499,
+        "mean_diff": -0.37317865162948183,
+        "sd_diff": 0.1669484752056759,
+        "median_diff": -0.3307692307692308,
+        "q1_diff": -0.3840404040404041,
+        "q3_diff": -0.2850000000000001,
+        "dz": -2.235292362926562,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 1499,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 1124250.0,
+        "z": -33.53543272234953,
+        "p": 1.4681862510015725e-246,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.46811346437756e-245,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "diacritized",
+      "docs": 129,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5803355791655869,
+      "cost_ratio_ci": [
+        0.5772259070697132,
+        0.5833381813424428
+      ],
+      "diff_usd_per_word": -0.8637253333333335,
+      "test": {
+        "n": 129,
+        "mean_diff": -0.8680094030763262,
+        "sd_diff": 0.09978136049671878,
+        "median_diff": -0.8733333333333334,
+        "q1_diff": -0.943793103448276,
+        "q3_diff": -0.7849230769230771,
+        "dz": -8.699113729811993,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 129,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 8385.0,
+        "z": -9.85395288611544,
+        "p": 6.589999894946358e-23,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.3179553362661937e-22,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "egyptian",
+      "docs": 806,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5327495621716287,
+      "cost_ratio_ci": [
+        0.529293753440168,
+        0.53621295674276
+      ],
+      "diff_usd_per_word": -0.32016,
+      "test": {
+        "n": 806,
+        "mean_diff": -0.32418755100585744,
+        "sd_diff": 0.06904530534062803,
+        "median_diff": -0.3183333333333334,
+        "q1_diff": -0.36724025974025976,
+        "q3_diff": -0.27538461538461545,
+        "dz": -4.695287382777308,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 806,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 325221.0,
+        "z": -24.594174036223865,
+        "p": 1.458154661528715e-133,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.166381261698594e-132,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "gulf",
+      "docs": 394,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5353020527859237,
+      "cost_ratio_ci": [
+        0.5306731421339631,
+        0.5402107030221588
+      ],
+      "diff_usd_per_word": -0.3169240000000001,
+      "test": {
+        "n": 394,
+        "mean_diff": -0.3202606716045921,
+        "sd_diff": 0.06365344367733299,
+        "median_diff": -0.31419580419580423,
+        "q1_diff": -0.3583333333333334,
+        "q3_diff": -0.27595238095238095,
+        "dz": -5.03131728784435,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 394,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 77815.0,
+        "z": -17.20086533439115,
+        "p": 2.615954903234803e-66,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 1.5695729419408819e-65,
+        "significant_holm": true
+      }
+    },
+    {
+      "candidate": "qwen3",
+      "reference": "o200k",
+      "view": "raw",
+      "scope": "stratum",
+      "stratum": "msa",
+      "docs": 170,
+      "candidate_price_usd_per_1m": 0.18,
+      "reference_price_usd_per_1m": 0.4,
+      "cost_ratio": 0.5496365275962971,
+      "cost_ratio_ci": [
+        0.5454913856505617,
+        0.5538699554085463
+      ],
+      "diff_usd_per_word": -0.35594763636363647,
+      "test": {
+        "n": 170,
+        "mean_diff": -0.3526100886636283,
+        "sd_diff": 0.04558589260001292,
+        "median_diff": -0.34953333333333336,
+        "q1_diff": -0.37682812500000007,
+        "q3_diff": -0.32756518904824,
+        "dz": -7.735070403415297,
+        "rank_biserial": -1.0,
+        "win_rate_less": 1.0,
+        "win_rate_greater": 0.0,
+        "win_rate_equal": 0.0,
+        "n_nonzero": 170,
+        "n_zero": 0,
+        "w_plus": 0,
+        "w_minus": 14535.0,
+        "z": -11.307356260002202,
+        "p": 1.2067081278994729e-29,
+        "family": "cost_ratio_qwen3_vs_o200k_host",
+        "p_holm": 4.8268325115978915e-29,
+        "significant_holm": true
+      }
+    }
+  ]
+}

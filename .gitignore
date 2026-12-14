@@ -23,3 +23,6 @@ Thumbs.db
 .idea/
 .vscode/
 notes.txt
+
+# Downloaded gold dataset (Zenodo 10.5281/zenodo.18138582; see gold_sample.py)
+data/NoorGhateh_wordsxml.xml

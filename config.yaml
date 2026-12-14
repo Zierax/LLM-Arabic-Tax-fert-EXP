@@ -209,21 +209,21 @@ premium:
 # cached-input discounts, batch discounts and taxes. `null` means "not filled".
 pricing:
   gemini:
-    input_usd_per_1m: null
-    as_of: null
-    source: https://ai.google.dev/gemini-api/docs/pricing
+    input_usd_per_1m: 0.30
+    as_of: "2026-12-14"
+    source: "Gemini 2.5 Flash standard paid input (text) USD 0.30/1M tokens, Google AI pricing page - https://ai.google.dev/gemini-api/docs/pricing (price snapshot only; no Gemini counts without an API key)"
   llama4:
     input_usd_per_1m: null
     as_of: null
     source: set the host you actually use (Together / Fireworks / OpenRouter)
   qwen3:
-    input_usd_per_1m: null
-    as_of: null
-    source: set the host you actually use (Alibaba / Together / self-hosted)
+    input_usd_per_1m: 0.18
+    as_of: "2026-12-14"
+    source: "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
   o200k:
-    input_usd_per_1m: null
-    as_of: null
-    source: proxy tokenizer; no standalone API price
+    input_usd_per_1m: 0.40
+    as_of: "2026-12-14"
+    source: "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
   aratoken:
     input_usd_per_1m: null
     as_of: null

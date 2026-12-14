@@ -110,13 +110,32 @@ d_i = (tokens_candidate_i - tokens_reference_i) / words_raw_i
 - **Method:** rule-based D3-lite clitic detachment in `core.py` (`segment_text_d3lite`): conjunction/preposition proclitics, definite article, and one final pronoun enclitic, with morphemes joined by `+`. Modes measured on the existing 50,000-word corpus: `raw`, `aratoken_norm`, `d3lite` (raw segmented; diacritized words left unsplit by design), and `seg_after_norm` (segment after AraToken normalization). The `+` delimiter is counted as ordinary tokenizer input.
 - **Coverage:** raw segmentation splits 27.4% of words (1.314 morphemes/word); after normalization, 32.0% (1.368 morphemes/word).
 - **Result:** post-hoc segmentation increases token counts for all six tokenizers (segmentation ratios 1.176–1.574 on raw text and 1.261–1.639 after normalization; all Holm-significant). Interpretation is narrow: forcing morpheme boundaries with `+` on off-the-shelf tokenizers costs tokens; any morphological benefit requires a tokenizer trained or adapted with boundary constraints, not preprocessing alone. No gold-morpheme or downstream-quality claim is made.
-- **Limits:** rule-based errors are expected (stem-initial letters can be misread as clitics; future `sa-` is not split; verb inflection prefixes stay with the stem). CAMeL/Farasa comparison and a gold-morpheme sample are follow-ups. Results: `results/SEGMENTATION.md` + `results/segmentation.json`.
+- **Limits:** rule-based errors are expected (stem-initial letters can be misread as clitics; future `sa-` is not split; verb inflection prefixes stay with the stem). CAMeL comparison and a gold-morpheme sample are reported in sections 6.4-6.5; Farasa comparison remains a follow-up. Results: `results/SEGMENTATION.md` + `results/segmentation.json`.
+
+### 6.3 Priced input-cost audit (`cost.py`)
+
+- **Method:** price snapshot in `config.yaml` `pricing` (as of 2026-12-14): `o200k` host example GPT-4.1-mini on OpenAI API, standard input USD 0.40/1M tokens (o200k_base family); `qwen3` Qwen3-8B on Alibaba Cloud Model Studio Singapore, USD 0.18/1M; `gemini` USD 0.30/1M (price only, no counts without an API key). Per-document local counts come from `results/cache/token_counts.jsonl`; cost per 1M words = fertility x price, CIs by 2,000-resample document bootstrap (seed 20261025). The only cost ratio computed is `qwen3` host / `o200k` host (paired bootstrap; Wilcoxon/Holm over the 10-test family of 2 views x 5 scopes). No cost ratio vs the local `aratoken` reference is computed (no per-token price).
+- **Result:** headline view `aratoken_norm`, all documents: `o200k` host USD 0.742 [0.733, 0.751] per 1M words; `qwen3` host USD 0.403 [0.398, 0.407]; cost ratio 0.542 [0.540, 0.545] (per-stratum 0.526-0.550). `qwen3` uses more tokens (token inflation vs `o200k` = 1.205x on the same view) but its list price per token is 0.45x, so host input cost is lower: cost is host-and-price dependent, not a tokenizer-only property.
+- **Limits:** snapshot list prices, input tokens only, standard tier; excludes output prices, cached-input/batch discounts, taxes, and provider chat framing tokens (local counts stand in for billed tokens per host tokenizer family). Results: `results/COST.md` + `results/cost.json`.
+
+### 6.4 CAMeL lexicon segmentation comparison (`camel_segment.py`, `camel_compare.py`)
+
+- **Method:** WSL `camel_tools` 1.6.0, CALIMA MSA database `calima-msa-r13`; per word, the most frequent undiacritized `d3seg` boundary pattern among lexicon analyses (patterns must reconstruct the surface word), morphemes joined with `+`, no context disambiguator. Windows-side counting on the MSA stratum (170 docs, 27,500 words) under modes `raw`, `aratoken_norm`, `d3lite`, `camel`.
+- **Coverage:** CAMeL splits 25.0% of words (1.274 morphemes/word); 16.8% of words are unanalyzed and left unsplit, 438 diacritized words skipped. D3-lite splits 33.3% on the same documents.
+- **Result:** CAMeL segmentation still increases token counts for all six tokenizers vs raw (ratios 1.200-1.459, all Holm-significant), but less than D3-lite on the same documents (1.266-1.628). A better segmenter reduces the penalty; `+` preprocessing on off-the-shelf tokenizers remains net-negative in token count.
+- **Limits:** lexicon-level selection can be wrong in context; MSA only (other strata need their own CALIMA databases); delimiter cost included. Results: `results/CAMEL.md` + `results/camel_segmentation.json`.
+
+### 6.5 Gold morpheme sample - NoorGhateh (`gold_sample.py`)
+
+- **Method:** NoorGhateh public sample (Zenodo 10.5281/zenodo.18138582, CC BY 4.0; 313 items, classical jurisprudential Arabic, fine-grained human segmentation). Scored subset: 261 items whose gold morphemes reconstruct the surface word (435 morphemes, 1.67/word); the remaining 52 items are excluded from scoring. Metrics: tokens per gold morpheme on the raw word and on the gold-segmented `+` form; D3-lite and CAMeL boundary precision/recall/F1 and exact match against gold boundaries.
+- **Result:** tokens per gold morpheme (raw word): `aratoken` 0.821, `arabert` 0.853, `camelbert` 0.922, `aratoken_lep` 0.998, `o200k` 1.405, `qwen3` 1.405. Gold segmentation with `+` increases tokens for every tokenizer (ratios 1.354-1.908), replicating sections 6.2/6.4 with human segmentation. Boundary scores: D3-lite P 0.962 / R 0.736 / F1 0.834 (exact 0.812); CAMeL P 0.984 / R 0.713 / F1 0.827 (exact 0.835).
+- **Limits:** small classical-domain sample, not representative of MSA news or dialects; gold scheme includes inflectional slices (finer than D3), so boundary recall is bounded by scheme mismatch. Results: `results/GOLD.md` + `results/gold.json`.
 
 ---
 
 ## 7. Threats / limitations (`docs/METHODOLOGY.md` section 9; `results/COMPARISON.md` section 8; `docs/RESEARCH.md` point 6; `docs/RUNBOOK.md` hardware verification)
 
-- **No cost (`cost ratio`) result**: `token inflation` = 1.270 (`aratoken` `aratoken_norm`); `token inflation` = 1.856 (`o200k` `aratoken_norm`). No `provider price` configured (`config.yaml` `pricing` = `illustrative_price_usd_per_1m: 0.5` artificial anchor). `cost ratio` blocked; `results/REPORT.md` = `-`.
+- **Cost (`cost ratio`) scoped to priced hosts**: priced snapshot 2026-12-14 in `config.yaml` `pricing` (section 6.3). `cost ratio` is computed only between priced hosts (`qwen3`/Alibaba vs `o200k`/GPT-4.1-mini host example; headline 0.542). No cost ratio vs the local `aratoken` reference (no per-token price); `token inflation` vs `aratoken` (section 5) is not a price. `results/COMPARISON.md` predates the snapshot and its cost table remains `-`.
 - **No TTFT (`TTFT slope`) result**: `docs/RUNBOOK.md` section 4 protocol defined (`nvidia-smi` verification required + `vLLM`); not executed (`results/TTFT.md` = `not_executed`; `hardware_unverified` if applicable). `results/COMPARISON.md` line 5: no `TTFT slope (ms/token)` claim made.
 - **Main corpus has no English arm**: the 50,000-word corpus in section 2 remains Arabic-only; no English whitespace-`token inflation` comparison on unrelated corpora is made from it. The separate FLORES premium arm (section 6.1) is content-matched and does not change the main-corpus claims.
 - **No quality (`quality` / `accuracy`) evaluation**: `token inflation` (`fertility`) ≠ model quality. `arabert` `raw` `diacritized` `unk_rate` = 98.48% (`unk` = 7,399 of 7,513); `camelbert` `raw` `diacritized` = 98.59% (`unk` = 7,399 of 7,505). Not evidence of efficient encoding (`results/COMPARISON.md` section 3.1; `docs/METHODOLOGY.md` section 5.3; `docs/RESEARCH.md` point 6; `docs/METHODOLOGY.md` section 9.6).
@@ -146,6 +165,18 @@ python premium.py --flores-root data/flores200_dataset --split devtest
 # D3-lite segmentation prototype (existing corpus; CPU)
 python segmentation.py
 # Verify: results/SEGMENTATION.md + results/segmentation.json (n=1,499 docs, 50,000 words; modes raw/aratoken_norm/d3lite/seg_after_norm labelled)
+# Gold morpheme sample (first pass writes results/cache/gold_words.txt for the CAMeL step; download NoorGhateh_wordsxml.xml from Zenodo 10.5281/zenodo.18138582 into data/ first, CC BY 4.0)
+python gold_sample.py
+# Verify: results/GOLD.md + results/gold.json (313 items, 261 scored; tokens per gold morpheme; D3-lite boundary scores)
+# CAMeL lexicon segmentation (WSL side first: pip install camel-tools; camel_data -i morphology-db-msa-r13)
+python3 camel_segment.py --gold-words results/cache/gold_words.txt
+python camel_compare.py
+# Verify: results/CAMEL.md + results/camel_segmentation.json (MSA n=170 docs, 27,500 words; modes raw/aratoken_norm/d3lite/camel)
+python gold_sample.py
+# Verify: GOLD.md/gold.json now include CAMeL gold-word segmentation quality
+# Priced input-cost audit (cached counts + pricing snapshot in config.yaml)
+python cost.py
+# Verify: results/COST.md + results/cost.json (20 priced rows; 10 cost-ratio tests; gemini price-only)
 # Report synthesis (optional; REPORT.md not required for MVP; deleted to minimize files)
 python bench.py report --out-dir results
 ```
