@@ -97,7 +97,7 @@ ARATOKEN_TRANSLATION = str.maketrans(
     }
 )
 
-VIEWS = ("raw", "nfkc", "aratoken_norm")
+VIEWS = ("raw", "nfkc", "aratoken_norm", "d3lite")
 
 
 def now_iso() -> str:
@@ -153,6 +153,8 @@ def normalize_view(text: str, view: str) -> str:
         return unicodedata.normalize("NFKC", text)
     if view == "aratoken_norm":
         return normalize_aratoken(text)
+    if view == "d3lite":
+        return segment_text_d3lite(text)
     raise ValueError(f"unknown view: {view!r}; expected one of {VIEWS}")
 
 
@@ -203,6 +205,111 @@ def dedup_key(text: str) -> str:
     text = strip_diacritics(text)
     text = text.translate(ARATOKEN_TRANSLATION)
     return WHITESPACE_RE.sub(" ", text).strip().lower()
+
+
+# ---------------------------------------------------------------------------
+# D3-lite Arabic clitic segmentation (prototype, rule-based)
+# ---------------------------------------------------------------------------
+
+_ENCLITIC_PRONOUNS = (
+    "هما",
+    "كما",
+    "هن",
+    "هم",
+    "ها",
+    "كم",
+    "كن",
+    "نا",
+    "ني",
+    "ه",
+    "ي",
+)
+
+
+def _segment_core_d3lite(core: str) -> list[str]:
+    """Split proclitics and a final pronoun enclitic from one Arabic core.
+
+    Conservative by design: diacritized cores are left untouched (use the
+    AraToken-normalized view first for fully vocalized text, which strips
+    diacritics), verb inflection prefixes are kept with the stem, and every
+    split must leave a stem of at least three letters.
+    """
+
+    if len(core) <= 3 or DIACRITIC_RE.search(core):
+        return [core]
+    if not all(is_arabic_letter(ch) for ch in core):
+        return [core]
+
+    morphemes: list[str] = []
+    remaining = core
+
+    def rest_ok(rest: str, *, allow_article: bool = True) -> bool:
+        if len(rest) >= 4:
+            return True
+        return allow_article and rest.startswith("ال") and len(rest) - 2 >= 3
+
+    # Conjunction proclitic: wa- / fa-.
+    if len(remaining) >= 4 and remaining[0] in "وف":
+        rest = remaining[1:]
+        if rest_ok(rest):
+            morphemes.append(remaining[0])
+            remaining = rest
+
+    # Preposition proclitic: bi- / li- (ka- only before the article, to avoid
+    # splitting stem-initial kaf in ordinary nouns such as kitab- "book").
+    if len(remaining) >= 4 and remaining[0] in "بل":
+        rest = remaining[1:]
+        if rest_ok(rest):
+            morphemes.append(remaining[0])
+            remaining = rest
+    elif (
+        len(remaining) >= 6
+        and remaining[0] == "ك"
+        and remaining[1:].startswith("ال")
+        and len(remaining) - 3 >= 3
+    ):
+        morphemes.append(remaining[0])
+        remaining = remaining[1:]
+
+    # Definite article: al-.
+    if remaining.startswith("ال") and len(remaining) - 2 >= 3:
+        morphemes.append("ال")
+        remaining = remaining[2:]
+
+    # Pronoun enclitic: longest match; single-letter suffixes need a longer stem.
+    for suffix in _ENCLITIC_PRONOUNS:
+        min_stem = 4 if len(suffix) == 1 else 3
+        if remaining.endswith(suffix) and len(remaining) - len(suffix) >= min_stem:
+            morphemes.append(remaining[: -len(suffix)])
+            morphemes.append(suffix)
+            return morphemes
+
+    morphemes.append(remaining)
+    return morphemes
+
+
+def segment_word_d3lite(word: str) -> str:
+    """Return one whitespace token with D3-lite morphemes joined by ``+``."""
+
+    start = 0
+    while start < len(word) and not is_arabic_letter(word[start]):
+        start += 1
+    end = len(word)
+    while end > start and not is_arabic_letter(word[end - 1]):
+        end -= 1
+    if start >= end:
+        return word
+    core = word[start:end]
+    morphemes = _segment_core_d3lite(core)
+    if len(morphemes) <= 1:
+        return word
+    return word[:start] + "+".join(morphemes) + word[end:]
+
+
+def segment_text_d3lite(text: str) -> str:
+    """Apply D3-lite segmentation word by word; words stay space-separated."""
+
+    return " ".join(segment_word_d3lite(word) for word in text.split())
 
 
 # ---------------------------------------------------------------------------

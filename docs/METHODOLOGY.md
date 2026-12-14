@@ -105,6 +105,13 @@ d_i = (tokens_candidate_i - tokens_reference_i) / words_raw_i
 - **Results:** `results/PREMIUM.md` + `results/premium.json`. Headline `raw` premiums: `qwen3` 1.628 [1.611, 1.647], `o200k` proxy 1.381 [1.367, 1.395], `aratoken_lep` 0.869 [0.861, 0.877]; byte premium 1.599 [1.585, 1.615] (`n` = 1,012 pairs).
 - **Limits:** FLORES-style sentences only; alignment is by line order within the split (per FLORES README); no gold-morpheme denominator is used here.
 
+### 6.2 Morphological segmentation prototype (D3-lite, `segmentation.py`)
+
+- **Method:** rule-based D3-lite clitic detachment in `core.py` (`segment_text_d3lite`): conjunction/preposition proclitics, definite article, and one final pronoun enclitic, with morphemes joined by `+`. Modes measured on the existing 50,000-word corpus: `raw`, `aratoken_norm`, `d3lite` (raw segmented; diacritized words left unsplit by design), and `seg_after_norm` (segment after AraToken normalization). The `+` delimiter is counted as ordinary tokenizer input.
+- **Coverage:** raw segmentation splits 27.4% of words (1.314 morphemes/word); after normalization, 32.0% (1.368 morphemes/word).
+- **Result:** post-hoc segmentation increases token counts for all six tokenizers (segmentation ratios 1.176–1.574 on raw text and 1.261–1.639 after normalization; all Holm-significant). Interpretation is narrow: forcing morpheme boundaries with `+` on off-the-shelf tokenizers costs tokens; any morphological benefit requires a tokenizer trained or adapted with boundary constraints, not preprocessing alone. No gold-morpheme or downstream-quality claim is made.
+- **Limits:** rule-based errors are expected (stem-initial letters can be misread as clitics; future `sa-` is not split; verb inflection prefixes stay with the stem). CAMeL/Farasa comparison and a gold-morpheme sample are follow-ups. Results: `results/SEGMENTATION.md` + `results/segmentation.json`.
+
 ---
 
 ## 7. Threats / limitations (`docs/METHODOLOGY.md` section 9; `results/COMPARISON.md` section 8; `docs/RESEARCH.md` point 6; `docs/RUNBOOK.md` hardware verification)
@@ -136,6 +143,9 @@ python compare.py --results-dir results --out-dir results
 # Cross-language premium (extract FLORES-200 first; default local layout data/flores200_dataset)
 python premium.py --flores-root data/flores200_dataset --split devtest
 # Verify: results/PREMIUM.md + results/premium.json (n=1,012 pairs on devtest; raw premium primary, Arabic-normalized diagnostic labelled; byte premium reported)
+# D3-lite segmentation prototype (existing corpus; CPU)
+python segmentation.py
+# Verify: results/SEGMENTATION.md + results/segmentation.json (n=1,499 docs, 50,000 words; modes raw/aratoken_norm/d3lite/seg_after_norm labelled)
 # Report synthesis (optional; REPORT.md not required for MVP; deleted to minimize files)
 python bench.py report --out-dir results
 ```
