@@ -120,16 +120,36 @@ d_i = (tokens_candidate_i - tokens_reference_i) / words_raw_i
 
 ### 6.4 CAMeL lexicon segmentation comparison (`camel_segment.py`, `camel_compare.py`)
 
-- **Method:** WSL `camel_tools` 1.6.0, CALIMA MSA database `calima-msa-r13`; per word, the most frequent undiacritized `d3seg` boundary pattern among lexicon analyses (patterns must reconstruct the surface word), morphemes joined with `+`, no context disambiguator. Windows-side counting on the MSA stratum (170 docs, 27,500 words) under modes `raw`, `aratoken_norm`, `d3lite`, `camel`.
+- **Method:** WSL `camel_tools` 1.6.0, CALIMA MSA database `calima-msa-r13`; per word, the most frequent undiacritized `d3seg` boundary pattern among lexicon analyses (patterns must reconstruct the surface word), morphemes joined with `+`, no context disambiguator. Windows-side counting on the MSA stratum (170 docs, 27,500 words) under modes `raw`, `aratoken_norm`, `d3lite`, `camel`. Databases without `d3seg` (`calima-glf-01`, `calima-egy-r13`) use a `bw`-derived clitic pattern instead (section 6.6).
 - **Coverage:** CAMeL splits 25.0% of words (1.274 morphemes/word); 16.8% of words are unanalyzed and left unsplit, 438 diacritized words skipped. D3-lite splits 33.3% on the same documents.
 - **Result:** CAMeL segmentation still increases token counts for all six tokenizers vs raw (ratios 1.200-1.459, all Holm-significant), but less than D3-lite on the same documents (1.266-1.628). A better segmenter reduces the penalty; `+` preprocessing on off-the-shelf tokenizers remains net-negative in token count.
-- **Limits:** lexicon-level selection can be wrong in context; MSA only (other strata need their own CALIMA databases); delimiter cost included. Results: `results/CAMEL.md` + `results/camel_segmentation.json`.
+- **Limits:** lexicon-level selection can be wrong in context; delimiter cost included. Dialect strata are separate runs (section 6.6). Results: `results/CAMEL.md` + `results/camel_segmentation.json`.
 
 ### 6.5 Gold morpheme sample - NoorGhateh (`gold_sample.py`)
 
 - **Method:** NoorGhateh public sample (Zenodo 10.5281/zenodo.18138582, CC BY 4.0; 313 items, classical jurisprudential Arabic, fine-grained human segmentation). Scored subset: 261 items whose gold morphemes reconstruct the surface word (435 morphemes, 1.67/word); the remaining 52 items are excluded from scoring. Metrics: tokens per gold morpheme on the raw word and on the gold-segmented `+` form; D3-lite and CAMeL boundary precision/recall/F1 and exact match against gold boundaries.
-- **Result:** tokens per gold morpheme (raw word): `aratoken` 0.821, `arabert` 0.853, `camelbert` 0.922, `aratoken_lep` 0.998, `o200k` 1.405, `qwen3` 1.405. Gold segmentation with `+` increases tokens for every tokenizer (ratios 1.354-1.908), replicating sections 6.2/6.4 with human segmentation. Boundary scores: D3-lite P 0.962 / R 0.736 / F1 0.834 (exact 0.812); CAMeL P 0.984 / R 0.713 / F1 0.827 (exact 0.835).
+- **Result:** tokens per gold morpheme (raw word): `aratoken` 0.821, `arabert` 0.853, `camelbert` 0.922, `aratoken_lep` 0.998, `o200k` 1.405, `qwen3` 1.405. Gold segmentation with `+` increases tokens for every tokenizer (ratios 1.354-1.908), replicating sections 6.2/6.4 with human segmentation. Boundary scores: D3-lite P 0.962 / R 0.736 / F1 0.834 (exact 0.812); CAMeL P 0.984 / R 0.713 / F1 0.827 (exact 0.835); Farasa P 0.776 / R 0.977 / F1 0.865 (exact 0.797, section 6.7).
 - **Limits:** small classical-domain sample, not representative of MSA news or dialects; gold scheme includes inflectional slices (finer than D3), so boundary recall is bounded by scheme mismatch. Results: `results/GOLD.md` + `results/gold.json`.
+
+### 6.6 CAMeL dialect strata (Egyptian, Gulf)
+
+- **Method:** same protocol as section 6.4 with `calima-egy-r13` (806 docs, 10,000 words) and `calima-glf-01` (394 docs, 5,000 words). Neither database provides `d3seg`; patterns are derived from the undiacritized `bw` analysis by splitting only at clitic pieces (conjunction/preposition proclitics, definite article, future particle, pronoun enclitics) and merging inflectional pieces with the stem (`camel_segment.py` `_pattern_from_bw`).
+- **Coverage:** Egyptian splits 32.1% of words (10.8% unanalyzed, 166 diacritized skipped); Gulf splits 25.0% (21.3% unanalyzed). D3-lite splits 30.6% (Egyptian) and 29.7% (Gulf) on the same documents.
+- **Result:** CAMeL segmentation increases token counts for all six tokenizers in both dialects (Egyptian ratios 1.272-1.653 vs raw; Gulf 1.195-1.475; all Holm-significant), at magnitudes comparable to D3-lite on the same documents (Egyptian 1.275-1.685; Gulf 1.256-1.675). The negative intrinsic effect replicates outside MSA.
+- **Limits:** `bw`-derived patterns approximate D3 (tag-based clitic filtering, no `d3seg` gold fields in these databases); lexicon-level selection without disambiguation. Results: `results/CAMEL_egyptian.md`, `results/CAMEL_gulf.md` (+ matching JSON).
+
+### 6.7 Farasa segmentation (MSA) (`farasa_segment.py`, `farasa_compare.py`)
+
+- **Method:** QCRI Farasa segmenter jar (`qcri/FarasaSegmenter`, research use) run directly in WSL batch mode (one Java invocation for all unique words; the `farasapy` wrapper's binaries host no longer resolves, and its GitHub release assets are empty). Farasa normalizes hamza/ta-marbuta/alef-maksura in its output; boundaries are transferred to the original surface by equal-length alignment, words with length mismatch stay unsplit. Windows-side counting on MSA (170 docs, 27,500 words), modes `raw`, `aratoken_norm`, `d3lite`, `farasa`.
+- **Coverage:** Farasa splits 49.7% of words (1.708 morphemes/word), 3.2% unanalyzed; finer than D3-lite (33.3%) and CAMeL (25.0%) — it also splits stem-final ة and verb inflection suffixes.
+- **Result:** Farasa segmentation increases token counts for all six tokenizers vs raw (ratios 1.436-1.961, all Holm-significant), more than CAMeL (1.200-1.459) and D3-lite (1.266-1.628) on the same documents: finer (more accurate) segmentation costs more tokens. Against the human gold sample (section 6.5), Farasa has the best boundary F1 (0.865; P 0.776 / R 0.977).
+- **Limits:** MSA-trained segmenter (dialect use is out-of-domain and not run here); orthographic normalization transferred by alignment (documented above); delimiter cost included. Results: `results/FARASA.md` + `results/farasa_segmentation.json`.
+
+### 6.8 Silver morpheme samples (`silver_sample.py`)
+
+- **Method:** tokens-per-morpheme scoring against CALIMA-lexicon silver references per stratum (seeded uniform sample of 1,000 word types per stratum from the `camel_segment.py` caches), with bootstrap CIs for the silver-segmentation token ratio, and D3-lite boundary scores vs silver. Silver labels are lexicon-derived, not human gold (human gold: section 6.5).
+- **Result:** silver segmentation with `+` increases tokens for every tokenizer in all three strata (ratios MSA 1.140-1.405, Egyptian 1.188-1.636, Gulf 1.155-1.442). Raw-word tokens per silver morpheme: MSA `arabert` 1.330 to `qwen3` 2.254; Egyptian `arabert` 0.986 to `qwen3` 1.855; Gulf `arabert` 1.112 to `qwen3` 1.913.
+- **Limits:** silver agreement is not human-gold agreement; uniform type sampling (not token-weighted); delimiter cost included. Results: `results/SILVER.md` + `results/silver.json`.
 
 ---
 
@@ -174,6 +194,21 @@ python camel_compare.py
 # Verify: results/CAMEL.md + results/camel_segmentation.json (MSA n=170 docs, 27,500 words; modes raw/aratoken_norm/d3lite/camel)
 python gold_sample.py
 # Verify: GOLD.md/gold.json now include CAMeL gold-word segmentation quality
+# CAMeL dialect strata (WSL: camel_data -i morphology-db-egy-r13 morphology-db-glf-01)
+python3 camel_segment.py --db calima-egy-r13 --stratum egyptian --out results/cache/camel_segmented_egyptian.jsonl
+python3 camel_segment.py --db calima-glf-01 --stratum gulf --out results/cache/camel_segmented_gulf.jsonl
+python camel_compare.py --stratum egyptian --db-name calima-egy-r13 --camel-cache results/cache/camel_segmented_egyptian.jsonl --out-stem camel_segmentation_egyptian
+python camel_compare.py --stratum gulf --db-name calima-glf-01 --camel-cache results/cache/camel_segmented_gulf.jsonl --out-stem camel_segmentation_gulf
+# Verify: results/CAMEL_egyptian.md + results/CAMEL_gulf.md (+ JSON)
+# Farasa segmentation MSA (WSL: FarasaSegmenter jar from qcri/FarasaSegmenter; see farasa_segment.py docstring)
+python3 farasa_segment.py --stratum msa --gold-words results/cache/gold_words.txt
+python farasa_compare.py --stratum msa
+# Verify: results/FARASA.md + results/farasa_segmentation.json (MSA n=170 docs; modes raw/aratoken_norm/d3lite/farasa)
+python gold_sample.py
+# Verify: GOLD.md/gold.json now also include Farasa boundary scores (F1 0.865)
+# Silver morpheme samples per stratum (uses CAMeL caches; silver, not human gold)
+python silver_sample.py
+# Verify: results/SILVER.md + results/silver.json (1,000 types per stratum)
 # Priced input-cost audit (cached counts + pricing snapshot in config.yaml)
 python cost.py
 # Verify: results/COST.md + results/cost.json (20 priced rows; 10 cost-ratio tests; gemini price-only)

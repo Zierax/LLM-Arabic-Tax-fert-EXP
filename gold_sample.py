@@ -160,6 +160,7 @@ def build_gold(
     tokenizers: list[str],
     xml_path: Path,
     camel_gold: dict[str, str] | None,
+    farasa_gold: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     analysis = cfg.get("analysis", {})
     n_boot = int(analysis.get("bootstrap", {}).get("n_boot", 2000))
@@ -183,9 +184,16 @@ def build_gold(
         if mode == "camel":
             assert camel_gold is not None
             return camel_gold.get(item["word"], item["word"])
+        if mode == "farasa":
+            assert farasa_gold is not None
+            return farasa_gold.get(item["word"], item["word"])
         raise ValueError(mode)
 
-    modes = ["raw", "gold", "d3lite"] + (["camel"] if camel_gold else [])
+    modes = (
+        ["raw", "gold", "d3lite"]
+        + (["camel"] if camel_gold else [])
+        + (["farasa"] if farasa_gold else [])
+    )
     by_tokenizer: dict[str, Any] = {}
     for name, adapter in adapters.items():
         log.info("gold counts with %s", name)
@@ -208,7 +216,7 @@ def build_gold(
             "tokens_per_morpheme_goldseg": per_mode["gold"]["tokens"] / total_morphemes if total_morphemes else None,
             "unk_rate_raw": per_mode["raw"]["unk"] / per_mode["raw"]["tokens"] if per_mode["raw"]["tokens"] else None,
         }
-        for mode in ("gold", "d3lite", "camel"):
+        for mode in ("gold", "d3lite", "camel", "farasa"):
             if mode not in per_mode:
                 continue
             pairs = []
@@ -238,6 +246,12 @@ def build_gold(
             for item in valid_items
         ]
         quality["camel"] = segmentation_quality(camel_instances)
+    if farasa_gold:
+        farasa_instances = [
+            (item, split_morphemes(farasa_gold.get(item["word"], item["word"])))
+            for item in valid_items
+        ]
+        quality["farasa"] = segmentation_quality(farasa_instances)
 
     instances_out = [
         {
@@ -246,6 +260,7 @@ def build_gold(
             "affixes": item["affixes"],
             "d3lite": core.segment_word_d3lite(item["word"]),
             **({"camel": camel_gold.get(item["word"], item["word"])} if camel_gold else {}),
+            **({"farasa": farasa_gold.get(item["word"], item["word"])} if farasa_gold else {}),
         }
         for item in valid_items
     ]
@@ -263,6 +278,7 @@ def build_gold(
             "seed": seed,
             "config_file": Path(cfg.get("_config_path", "config.yaml")).name,
             "camel_gold_available": camel_gold is not None,
+            "farasa_gold_available": farasa_gold is not None,
         },
         "gold_stats": gold_stats,
         "by_tokenizer": by_tokenizer,
@@ -327,6 +343,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument("--xml", default="data/NoorGhateh_wordsxml.xml", help="NoorGhateh XML (Zenodo 10.5281/zenodo.18138582)")
     parser.add_argument("--camel-gold", default="results/cache/camel_gold.json", help="Optional CAMeL word->segmentation map (camel_segment.py --gold-words)")
+    parser.add_argument("--farasa-gold", default="results/cache/farasa_gold.json", help="Optional Farasa word->segmentation map (farasa_segment.py --gold-words)")
     parser.add_argument("--words-out", default="results/cache/gold_words.txt", help="Write unique gold words here (CAMeL step input)")
     parser.add_argument("--tokenizers", default=None, help="Comma-separated tokenizer names")
     parser.add_argument("--limit", type=int, default=None, help="Only first N items (smoke)")
@@ -360,6 +377,14 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"No CAMeL gold map at {camel_path}; camel mode skipped (run camel_segment.py --gold-words first).")
 
+    farasa_gold: dict[str, str] | None = None
+    farasa_path = Path(args.farasa_gold)
+    if farasa_path.exists():
+        farasa_gold = json.loads(farasa_path.read_text(encoding="utf-8"))
+        print(f"Using Farasa gold-word segmentation: {farasa_path} ({len(farasa_gold):,} words)")
+    else:
+        print(f"No Farasa gold map at {farasa_path}; farasa mode skipped (run farasa_segment.py --gold-words first).")
+
     cfg = core.load_config(args.config)
     tokenizers = (
         [p.strip() for p in args.tokenizers.split(",") if p.strip()]
@@ -367,7 +392,8 @@ def main(argv: list[str] | None = None) -> int:
         else list(DEFAULT_TOKENIZERS)
     )
     result = build_gold(
-        cfg, items, gold_stats, tokenizers=tokenizers, xml_path=xml_path, camel_gold=camel_gold
+        cfg, items, gold_stats, tokenizers=tokenizers, xml_path=xml_path,
+        camel_gold=camel_gold, farasa_gold=farasa_gold,
     )
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
