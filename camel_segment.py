@@ -8,11 +8,16 @@ This script is the CAMeL side of ``camel_compare.py``. It must run where
 plus ``camel_tools`` so it also runs in a minimal WSL Python.
 
 Method (deterministic, documented in docs/METHODOLOGY.md §6.4): for each
-word, ``Analyzer.analyze`` returns all CALIMA lexicon analyses. Each
-analysis carries a diacritized D3 segmentation (``d3seg``). We strip
-diacritics, drop pieces that become empty, keep patterns whose morphemes
-reconstruct the surface word exactly, and choose the most frequent
-boundary pattern (ties broken by first occurrence). There is no context
+word, ``Analyzer.analyze`` returns all CALIMA lexicon analyses. Analyses
+carrying a diacritized D3 segmentation (``d3seg``, e.g. calima-msa-r13) are
+used directly: strip diacritics, drop empty pieces. Older databases
+(calima-glf-01) have no ``d3seg`` field; for them a D3-style pattern is
+derived from the undiacritized ``bw`` analysis string by splitting only at
+clitic pieces (conjunction/preposition proclitics, definite article,
+future particle, pronoun enclitics, by POS tag) and merging inflectional
+pieces with the stem; ``(null)`` pieces are dropped. Only patterns whose
+morphemes reconstruct the surface word exactly are kept; the most frequent
+pattern wins (ties broken by first occurrence). There is no context
 disambiguator, so this is a lexicon-level D3 segmentation, not the full
 CAMeL disambiguated pipeline. Words with no valid pattern stay unsplit.
 
@@ -43,16 +48,62 @@ def strip_diacritics(text: str) -> str:
     return DIACRITIC_RE.sub("", text)
 
 
+_CLITIC_TAG_PREFIXES = (
+    "CONJ",
+    "SUB_CONJ",
+    "PREP",
+    "DET",
+    "FUT_PART",
+    "POSS_PRON",
+    "OBJ_PRON",
+)
+
+
+def _pattern_from_bw(bw: str, word: str) -> str | None:
+    """Derive a D3-style pattern from an undiacritized ``bw`` string.
+
+    ``bw`` pieces look like ``surface/TAG`` joined by ``+`` (older CALIMA
+    databases without ``d3seg``). Split only at clitic pieces; merge all
+    other pieces (stem + inflection) into single chunks. ``(null)`` pieces
+    and empty surfaces are dropped. Returns None unless the pieces
+    reconstruct ``word`` exactly.
+    """
+    segments: list[str] = []
+    current = ""
+    for piece in bw.split("+"):
+        surface, sep, tag = piece.partition("/")
+        surface = strip_diacritics(surface.strip())
+        if not surface or surface == "(null)":
+            continue
+        tag = tag.strip() if sep else ""
+        is_clitic = tag.startswith(_CLITIC_TAG_PREFIXES) or tag == "PART"
+        if is_clitic:
+            if current:
+                segments.append(current)
+                current = ""
+            segments.append(surface)
+        else:
+            current += surface
+    if current:
+        segments.append(current)
+    if not segments or "".join(segments) != word:
+        return None
+    return "+".join(segments)
+
+
 def undiacritized_d3_pattern(analysis: dict, word: str) -> str | None:
     """Return the undiacritized D3 pattern for one analysis, or None."""
     d3seg = analysis.get("d3seg")
-    if not d3seg:
+    if d3seg:
+        pieces = [strip_diacritics(p) for p in re.split(r"\+_?", d3seg)]
+        pieces = [p for p in pieces if p]
+        if pieces and "".join(pieces) == word:
+            return "+".join(pieces)
         return None
-    pieces = [strip_diacritics(p) for p in re.split(r"\+_?", d3seg)]
-    pieces = [p for p in pieces if p]
-    if not pieces or "".join(pieces) != word:
-        return None
-    return "+".join(pieces)
+    bw = analysis.get("bw")
+    if bw:
+        return _pattern_from_bw(str(bw), word)
+    return None
 
 
 def segment_word(word: str, analyzer, cache: dict[str, tuple[str, str]]) -> tuple[str, str]:

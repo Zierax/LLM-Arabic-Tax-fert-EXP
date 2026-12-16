@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""CAMeL lexicon D3 segmentation vs D3-lite on the MSA stratum.
+"""CAMeL lexicon D3 segmentation vs D3-lite on one corpus stratum.
 
 Windows-side counting companion to ``camel_segment.py`` (WSL side, produces
-``results/cache/camel_segmented.jsonl``). Modes on the same MSA documents:
+``results/cache/camel_segmented.jsonl``). Modes on the same documents:
 
 - ``raw``: corpus text as delivered.
 - ``aratoken_norm``: published AraToken normalization.
 - ``d3lite``: rule-based D3-lite segmentation on raw text (``core.py``).
-- ``camel``: CAMeL CALIMA lexicon D3 segmentation (most frequent
-  undiacritized ``d3seg`` pattern per word; see ``camel_segment.py``).
+- ``camel``: CAMeL CALIMA lexicon segmentation (most frequent undiacritized
+  pattern per word: ``d3seg`` where the database provides it, else a
+  ``bw``-derived clitic pattern; see ``camel_segment.py``).
 
 Outputs (default ``results/``):
     camel_segmentation.json  per-document counts, aggregates, paired effects
@@ -59,6 +60,8 @@ def build_camel_comparison(
     input_path: Path,
     camel_rows: dict[str, dict[str, Any]],
     camel_cache_path: Path,
+    stratum_name: str = "msa",
+    db_name: str = "calima-msa-r13",
 ) -> dict[str, Any]:
     analysis = cfg.get("analysis", {})
     n_boot = int(analysis.get("bootstrap", {}).get("n_boot", 2000))
@@ -169,9 +172,12 @@ def build_camel_comparison(
             "tokenizers": tokenizers,
             "bootstrap": {"n_boot": n_boot, "ci": ci, "seed": seed},
             "config_file": Path(cfg.get("_config_path", "config.yaml")).name,
+            "stratum": stratum_name,
+            "camel_db": db_name,
             "camel_method": (
-                "CAMeL Tools CALIMA MSA lexicon (calima-msa-r13): most frequent "
-                "undiacritized d3seg boundary pattern per word, no context "
+                f"CAMeL Tools CALIMA lexicon ({db_name}): most frequent "
+                "undiacritized lexicon boundary pattern per word (d3seg where "
+                "available, bw-derived clitic pattern otherwise), no context "
                 "disambiguator; see camel_segment.py"
             ),
         },
@@ -201,20 +207,23 @@ def render_markdown(result: dict[str, Any]) -> str:
     cov = result["camel_coverage"]
     lines: list[str] = []
     add = lines.append
-    add("# CAMeL Lexicon Segmentation vs D3-lite — MSA Stratum")
+    stratum_name = str(meta.get("stratum", "msa"))
+    db_name = str(meta.get("camel_db", "calima-msa-r13"))
+    add(f"# CAMeL Lexicon Segmentation vs D3-lite — {stratum_name} Stratum")
     add("")
-    add(f"- **Corpus:** {meta['n_docs']:,} documents / {meta['n_words']:,} words (`n_docs`, `n_words`), MSA stratum only")
+    add(f"- **Corpus:** {meta['n_docs']:,} documents / {meta['n_words']:,} words (`n_docs`, `n_words`), {stratum_name} stratum only")
     add(f"- **Input:** `{meta['input']}` (SHA-256 `{meta['input_sha256']}`); CAMeL segmented cache `{meta['camel_cache']}` (SHA-256 `{meta['camel_cache_sha256']}`)")
     add("")
     add(
-        "CAMeL segmentation is the CALIMA MSA lexicon D3 pattern (most frequent "
-        "undiacritized `d3seg` boundary pattern per word, no context "
+        f"CAMeL segmentation is the CALIMA lexicon ({db_name}) pattern (most frequent "
+        "undiacritized lexicon boundary pattern per word (`d3seg` where "
+        "available, `bw`-derived clitic pattern otherwise), no context "
         "disambiguator; `camel_segment.py`, run under WSL). Morphemes are joined "
         "with `+`, so fertility changes include delimiter cost. This is an "
         "intrinsic token-count comparison, not a downstream-quality claim."
     )
     add("")
-    add("## Segmentation coverage (MSA stratum)")
+    add(f"## Segmentation coverage ({stratum_name} stratum)")
     add("")
     add(
         f"- CAMeL lexicon D3: {camel['split_word_rate'] * 100:.1f}% of words split "
@@ -227,7 +236,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         f"({d3['split_words']:,}/{d3['words']:,}), {d3['morphemes_per_word']:.3f} morphemes/word."
     )
     add("")
-    add("## Fertility by mode (MSA documents)")
+    add(f"## Fertility by mode ({stratum_name} documents)")
     add("")
     add("| Tokenizer | raw | d3lite | camel | aratoken_norm |")
     add("|---|---:|---:|---:|---:|")
@@ -242,7 +251,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     for title, key in [
         ("CAMeL segmentation effect on raw text (camel vs raw)", "camel_vs_raw"),
         ("CAMeL segmentation effect after normalization (camel vs aratoken_norm)", "camel_vs_norm"),
-        ("D3-lite effect on the same MSA documents (d3lite vs raw)", "d3lite_vs_raw"),
+        (f"D3-lite effect on the same {stratum_name} documents (d3lite vs raw)", "d3lite_vs_raw"),
     ]:
         add(f"## {title}")
         add("")
@@ -262,7 +271,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     add("## Limitations")
     add("")
     add("- Lexicon-level selection only: no context disambiguator (MLE/BERT) was applied, so ambiguous words get the most frequent CALIMA boundary pattern, which can be wrong in context.")
-    add("- MSA stratum only (calima-msa-r13); Egyptian/Gulf strata would need their own CALIMA databases and are not covered here.")
+    add(f"- {stratum_name} stratum only ({db_name}); other strata are separate runs with their own CALIMA databases.")
     add("- The `+` delimiter is counted as ordinary text fed to each tokenizer.")
     add("- Arabic BERT baselines are not LLM tokenizers; `o200k` is an English-centric proxy, not Llama 4.")
     add("")
@@ -270,13 +279,15 @@ def render_markdown(result: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compare CAMeL lexicon segmentation with D3-lite on the MSA stratum.")
+    parser = argparse.ArgumentParser(description="Compare CAMeL lexicon segmentation with D3-lite on one stratum.")
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument("--input", default=None, help="Corpus JSONL (default: config corpus_path)")
     parser.add_argument("--camel-cache", default="results/cache/camel_segmented.jsonl", help="CAMeL segmented cache from camel_segment.py (WSL)")
     parser.add_argument("--stratum", default="msa")
+    parser.add_argument("--db-name", default="calima-msa-r13", help="CALIMA database name used for the cache (recorded in outputs)")
     parser.add_argument("--tokenizers", default=None, help="Comma-separated tokenizer names")
     parser.add_argument("--out-dir", default="results")
+    parser.add_argument("--out-stem", default=None, help="Output basename stem (default: camel_segmentation / CAMEL; use e.g. camel_segmentation_gulf for dialect runs)")
     parser.add_argument("--limit", type=int, default=None, help="Only first N docs of the stratum (smoke)")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
@@ -314,17 +325,20 @@ def main(argv: list[str] | None = None) -> int:
     result = build_camel_comparison(
         cfg, docs, tokenizers=tokenizers, input_path=input_path,
         camel_rows=camel_rows, camel_cache_path=camel_cache_path,
+        stratum_name=args.stratum, db_name=args.db_name,
     )
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    core._atomic_write_json(out_dir / "camel_segmentation.json", result)
-    core._atomic_write_text(out_dir / "CAMEL.md", render_markdown(result))
+    stem = args.out_stem or "camel_segmentation"
+    md_stem = "CAMEL" if args.out_stem is None else stem.replace("camel_segmentation", "CAMEL")
+    core._atomic_write_json(out_dir / f"{stem}.json", result)
+    core._atomic_write_text(out_dir / f"{md_stem}.md", render_markdown(result))
     print(
         f"CAMeL comparison OK: {result['meta']['n_docs']:,} docs, "
         f"{result['meta']['n_words']:,} words, {len(result['aggregates'])} aggregate rows"
     )
-    print(f"Wrote: {out_dir / 'camel_segmentation.json'}")
-    print(f"Wrote: {out_dir / 'CAMEL.md'}")
+    print(f"Wrote: {out_dir / (stem + '.json')}")
+    print(f"Wrote: {out_dir / (md_stem + '.md')}")
     return 0
 
 
