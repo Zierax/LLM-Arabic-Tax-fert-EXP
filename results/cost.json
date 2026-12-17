@@ -1,6 +1,6 @@
 {
   "meta": {
-    "created_at": "2026-12-14T20:36:13+00:00",
+    "created_at": "2026-12-17T14:09:39+00:00",
     "counts_cache": "token_counts.jsonl",
     "counts_cache_sha256": "00622fd013ac3ef62deb63192efa9c31cf5745dbfd51cc303c442e80fe8076d3",
     "views": [
@@ -59,14 +59,14 @@
       "unk_rate": 0.0,
       "fertility": 1.8555024306319643,
       "fertility_ci": [
-        1.8317109081602998,
-        1.8779193621769186
+        1.8345047949949642,
+        1.876414836762119
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.7422009722527858,
       "cost_usd_per_1m_words_ci": [
-        0.73268436326412,
-        0.7511677448707674
+        0.7338019179979858,
+        0.7505659347048477
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -83,14 +83,14 @@
       "unk_rate": 0.0,
       "fertility": 1.9887636363636363,
       "fertility_ci": [
-        1.958539184521856,
-        2.017938766191634
+        1.9590314168205452,
+        2.0191444431313115
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.7955054545454545,
       "cost_usd_per_1m_words_ci": [
-        0.7834156738087424,
-        0.8071755064766537
+        0.7836125667282181,
+        0.8076577772525246
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -107,14 +107,14 @@
       "unk_rate": 0.0,
       "fertility": 1.7052,
       "fertility_ci": [
-        1.6887341265314029,
-        1.7225539962639558
+        1.6880956736027195,
+        1.7221058910629194
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.68208,
       "cost_usd_per_1m_words_ci": [
-        0.6754936506125612,
-        0.6890215985055823
+        0.6752382694410879,
+        0.6888423564251678
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -131,14 +131,14 @@
       "unk_rate": 0.0,
       "fertility": 1.705,
       "fertility_ci": [
-        1.6814644202812994,
-        1.7297200873487988
+        1.6820056455843317,
+        1.7277647321080614
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.682,
       "cost_usd_per_1m_words_ci": [
-        0.6725857681125198,
-        0.6918880349395196
+        0.6728022582337327,
+        0.6911058928432245
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -155,14 +155,14 @@
       "unk_rate": 0.0,
       "fertility": 1.6672899692800855,
       "fertility_ci": [
-        1.6447306992720137,
-        1.6910406884647178
+        1.6451384324072484,
+        1.6899764372665356
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.6669159877120343,
       "cost_usd_per_1m_words_ci": [
-        0.6578922797088055,
-        0.6764162753858871
+        0.6580553729628994,
+        0.6759905749066143
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -179,14 +179,14 @@
       "unk_rate": 0.0,
       "fertility": 2.37164,
       "fertility_ci": [
-        2.29037350881717,
-        2.4547566211152696
+        2.289052615740874,
+        2.457536521761504
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.9486560000000002,
       "cost_usd_per_1m_words_ci": [
-        0.916149403526868,
-        0.9819026484461079
+        0.9156210462963497,
+        0.9830146087046017
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -203,14 +203,14 @@
       "unk_rate": 0.0,
       "fertility": 1.9758909090909091,
       "fertility_ci": [
-        1.94498679478499,
-        2.0062974663488107
+        1.9460959372648894,
+        2.006887484597598
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.7903563636363637,
       "cost_usd_per_1m_words_ci": [
-        0.777994717913996,
-        0.8025189865395244
+        0.7784383749059558,
+        0.8027549938390393
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -227,14 +227,14 @@
       "unk_rate": 0.0,
       "fertility": 1.713,
       "fertility_ci": [
-        1.6959374866962542,
-        1.7300377751073124
+        1.6950191986971612,
+        1.7297650784335876
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.6852,
       "cost_usd_per_1m_words_ci": [
-        0.6783749946785017,
-        0.692015110042925
+        0.6780076794788645,
+        0.6919060313734351
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -251,14 +251,14 @@
       "unk_rate": 0.0,
       "fertility": 1.705,
       "fertility_ci": [
-        1.6806688303809756,
-        1.7282136992634762
+        1.6826166316574063,
+        1.7286666096729488
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 0.682,
       "cost_usd_per_1m_words_ci": [
-        0.6722675321523903,
-        0.6912854797053906
+        0.6730466526629626,
+        0.6914666438691796
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -275,14 +275,14 @@
       "unk_rate": 0.0,
       "fertility": 5.145333333333333,
       "fertility_ci": [
-        5.07454507485989,
-        5.221501459318873
+        5.070527659294034,
+        5.22545595934489
       ],
       "input_usd_per_1m_tokens": 0.4,
       "cost_usd_per_1m_words": 2.0581333333333336,
       "cost_usd_per_1m_words_ci": [
-        2.0298180299439563,
-        2.088600583727549
+        2.0282110637176136,
+        2.090182383737956
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Host example GPT-4.1-mini (o200k_base family) on OpenAI API, standard input USD 0.40/1M tokens - https://developers.openai.com/api/docs/pricing"
@@ -299,14 +299,14 @@
       "unk_rate": 0.0,
       "fertility": 2.236401464380739,
       "fertility_ci": [
-        2.2091116699691495,
-        2.263841302144472
+        2.2079745907255126,
+        2.2654353557365363
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.402552263588533,
       "cost_usd_per_1m_words_ci": [
-        0.3976401005944469,
-        0.40749143438600494
+        0.39743542633059226,
+        0.4077783640325765
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -323,14 +323,14 @@
       "unk_rate": 0.0,
       "fertility": 2.4326545454545454,
       "fertility_ci": [
-        2.3981336114713416,
-        2.466206363980459
+        2.398025958909109,
+        2.465829036080079
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.43787781818181815,
       "cost_usd_per_1m_words_ci": [
-        0.4316640500648415,
-        0.4439171455164826
+        0.43164467260363965,
+        0.4438492264944142
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -347,14 +347,14 @@
       "unk_rate": 0.0,
       "fertility": 2.0164,
       "fertility_ci": [
-        1.9963016074166453,
-        2.0374328669912494
+        1.9954094317564595,
+        2.037642510707541
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.362952,
       "cost_usd_per_1m_words_ci": [
-        0.3593342893349961,
-        0.3667379160584249
+        0.3591736977161627,
+        0.3667756519273574
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -371,14 +371,14 @@
       "unk_rate": 0.0,
       "fertility": 2.0282,
       "fertility_ci": [
-        1.999389691261775,
-        2.055993116604582
+        1.9994062105857022,
+        2.0573613947078586
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.365076,
       "cost_usd_per_1m_words_ci": [
-        0.3598901444271195,
-        0.37007876098882475
+        0.3598931179054264,
+        0.37032505104741453
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -395,14 +395,14 @@
       "unk_rate": 0.0,
       "fertility": 1.948443969547215,
       "fertility_ci": [
-        1.9192464410993295,
-        1.9781695966121386
+        1.921790716634087,
+        1.9767856947263533
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.3507199145184987,
       "cost_usd_per_1m_words_ci": [
-        0.3454643593978793,
-        0.35607052739018497
+        0.34592232899413566,
+        0.3558214250507436
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -419,14 +419,14 @@
       "unk_rate": 0.0,
       "fertility": 2.93112,
       "fertility_ci": [
-        2.82505725123746,
-        3.0482855076510567
+        2.823959265674611,
+        3.0511443422011975
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.5276016,
       "cost_usd_per_1m_words_ci": [
-        0.5085103052227428,
-        0.5486913913771901
+        0.50831266782143,
+        0.5492059815962155
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -443,14 +443,14 @@
       "unk_rate": 0.0,
       "fertility": 2.413381818181818,
       "fertility_ci": [
-        2.3783601802360583,
-        2.4494846536598622
+        2.378585454337944,
+        2.447219459284104
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.4344087272727272,
       "cost_usd_per_1m_words_ci": [
-        0.4281048324424905,
-        0.4409072376587752
+        0.4281453817808299,
+        0.44049950267113874
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -467,14 +467,14 @@
       "unk_rate": 0.0,
       "fertility": 2.028,
       "fertility_ci": [
-        2.007415387109205,
-        2.048646837897317
+        2.0081456699810043,
+        2.0486925213211036
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.36504,
       "cost_usd_per_1m_words_ci": [
-        0.3613347696796569,
-        0.36875643082151704
+        0.36146622059658073,
+        0.3687646538377986
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -491,14 +491,14 @@
       "unk_rate": 0.0,
       "fertility": 2.0282,
       "fertility_ci": [
-        1.9999950436161777,
-        2.0586377882166453
+        2.000596063004433,
+        2.05798673960706
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 0.365076,
       "cost_usd_per_1m_words_ci": [
-        0.359999107850912,
-        0.37055480187899614
+        0.36010729134079794,
+        0.3704376131292708
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"
@@ -515,14 +515,14 @@
       "unk_rate": 0.0,
       "fertility": 6.6356,
       "fertility_ci": [
-        6.556689397407319,
-        6.717473477903852
+        6.55177578139306,
+        6.721294633199358
       ],
       "input_usd_per_1m_tokens": 0.18,
       "cost_usd_per_1m_words": 1.194408,
       "cost_usd_per_1m_words_ci": [
-        1.1802040915333174,
-        1.2091452260226931
+        1.1793196406507507,
+        1.2098330339758845
       ],
       "price_as_of": "2026-12-14",
       "price_source": "Qwen3-8B on Alibaba Cloud Model Studio (Singapore, international) standard input USD 0.18/1M tokens - https://www.alibabacloud.com/help/en/model-studio/qwen3-8b"

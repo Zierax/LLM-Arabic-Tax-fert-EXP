@@ -1010,57 +1010,6 @@ def view_stratum_table(result: dict[str, Any]) -> str:
     return table
 
 
-def significance_table(result: dict[str, Any]) -> str:
-    labels = {
-        "raw_all_llm": "raw / all docs / LLM",
-        "raw_all_baseline": "raw / all docs / BERT",
-        "aratoken_norm_all_llm": "normalized / all docs / LLM",
-        "aratoken_norm_all_baseline": "normalized / all docs / BERT",
-        "raw_stratum_llm": "raw / per stratum / LLM",
-        "raw_stratum_baseline": "raw / per stratum / BERT",
-        "aratoken_norm_stratum_llm": "normalized / per stratum / LLM",
-        "aratoken_norm_stratum_baseline": "normalized / per stratum / BERT",
-        "view_ablation_all": "view ablation / all docs",
-    }
-    members: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for view in ("raw", CONTROLLED_VIEW):
-        for group in ("llm", "baseline"):
-            for row in result["all_docs"][view][group]:
-                members[row["test"]["family"]].append(row)
-        for stratum in STRATUM_ORDER:
-            for group in ("llm", "baseline"):
-                for row in result["strata"][view][stratum][group]:
-                    members[row["test"]["family"]].append(row)
-    for row in result["view_ablation"]["all_docs"]:
-        members[row["test"]["family"]].append(row)
-
-    rows = []
-    for family, label in labels.items():
-        info = result["meta"]["families"][family]
-        failures = [
-            row
-            for row in members[family]
-            if not row["test"]["significant_holm"]
-        ]
-        failure_text = ", ".join(
-            f"`{row['tokenizer']}`"
-            + (f"/{row['stratum']}" if row["stratum"] != "__all__" else "")
-            + f" (p_Holm={fmt_p(row['test']['p_holm'])})"
-            for row in failures
-        )
-        rows.append(
-            [
-                label,
-                str(info["n_tests"]),
-                str(info["n_significant"]),
-                failure_text or "none",
-            ]
-        )
-    return md_table(
-        ["Family", "Tests", "Significant after Holm", "Not significant"], rows
-    )
-
-
 def render_markdown(result: dict[str, Any]) -> str:
     reference = result["meta"]["reference_tokenizer"]
     ref_raw = row_for(result, "raw", reference)
@@ -1579,17 +1528,13 @@ def render_markdown(result: dict[str, Any]) -> str:
 
     add("## 7. Significance summary")
     add("")
-    add(significance_table(result))
-    add("")
     add(
-        "The largest p-values drive the non-significant cells. In the raw "
-        "per-stratum LLM family, `qwen3` on diacritized text is not significant "
-        f"(p_Holm **{fmt_p(row_for(result, 'raw', 'qwen3', 'diacritized')['test']['p_holm'])}**): "
-        "both raw token counts are high, and the difference is small. After "
-        "normalization the same comparison is highly significant and large "
-        f"(`qwen3` ratio **{fmt_ratio(norm_diac_qwen['ratio'])}**). That contrast "
-        "is a direct example of why the raw view cannot be used for the "
-        "tokenizer-efficiency conclusion."
+        "All six view-ablation tests are Holm-significant. The one notable "
+        f"non-significant cell is `qwen3` on diacritized text in the raw view "
+        f"(p_Holm **{fmt_p(row_for(result, 'raw', 'qwen3', 'diacritized')['test']['p_holm'])}**), "
+        "where both raw counts are high; after normalization the same comparison "
+        f"is highly significant (ratio **{fmt_ratio(norm_diac_qwen['ratio'])}**). "
+        "Per-stratum families are in `results/comparison.json`."
     )
     add("")
     add(
@@ -1668,32 +1613,6 @@ def render_markdown(result: dict[str, Any]) -> str:
         "`results/comparison.json`. It uses only the Python standard library. "
         "It does not call a tokenizer or an API. If the inputs are missing, run "
         "`python bench.py tokenize` first."
-    )
-    add("")
-    add("## Appendix: JSON fields")
-    add("")
-    add(
-        "- `all_docs[view][group]`: rows for all documents; `group` is `llm` or "
-        "`baseline`."
-    )
-    add(
-        "- `strata[view][stratum][group]`: the same rows for one stratum."
-    )
-    add(
-        "- `reference_all` / `reference_strata`: the `aratoken` reference rows, "
-        "which have no paired test."
-    )
-    add(
-        "- `view_ablation.all_docs` / `view_ablation.strata`: raw-to-normalized "
-        "paired rows."
-    )
-    add(
-        "- `test`: `p`, `p_holm`, `significant_holm`, `family`, `median_diff`, "
-        "`mean_diff`, `dz`, `rank_biserial`, win rates, `n_nonzero`, and `n_zero`."
-    )
-    add(
-        "- `ratio_ci`: the existing 95% document-level paired bootstrap interval "
-        "for the aggregate token ratio."
     )
     add("")
 

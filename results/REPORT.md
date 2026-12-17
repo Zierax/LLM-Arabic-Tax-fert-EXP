@@ -1,7 +1,7 @@
 # تقرير Experiment 1 — ضريبة التقطيع العربية (Arabic Fertility Tax)
 
 
-**تاريخ التقرير:** 2026-10-25T23:38:34+00:00  
+**تاريخ التقرير:** 2026-12-17T14:09:39+00:00  
 
 **المشروع:** `arabic-fertility-tax`
 
@@ -130,8 +130,8 @@
 
 | Tokenizer | Input $/1M tokens | $/1M words | Cost ratio vs ref | Price as of |
 |---|---|---|---|---|
-| o200k | — | — | — | — |
-| qwen3 | — | — | — | — |
+| o200k | $0.4000 | $0.95 | — | 2026-12-14 |
+| qwen3 | $0.1800 | $0.53 | — | 2026-12-14 |
 | aratoken | — | — | — | — |
 | aratoken_lep | — | — | — | — |
 | arabert | — | — | — | — |

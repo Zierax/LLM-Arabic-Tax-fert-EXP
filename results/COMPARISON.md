@@ -1,6 +1,6 @@
 # Arabic Tokenizer Fertility: Numeric and Statistical Comparison
 
-**Generated:** 2026-10-25T23:39:17Z  
+**Generated:** 2026-12-17T14:09:27Z  
 **Corpus:** 50,000 whitespace words / 1,499 documents; SHA256 `-`  
 **Reference tokenizer:** `aratoken`  
 **Views:** `raw` (as delivered), `nfkc` (Unicode only), `aratoken_norm` (controlled)  
@@ -230,19 +230,7 @@ The diacritized column is the key. `aratoken` falls to **1.270** overall because
 
 ## 7. Significance summary
 
-| Family | Tests | Significant after Holm | Not significant |
-|---|---|---|---|
-| raw / all docs / LLM | 3 | 3 | none |
-| raw / all docs / BERT | 2 | 2 | none |
-| normalized / all docs / LLM | 3 | 3 | none |
-| normalized / all docs / BERT | 2 | 2 | none |
-| raw / per stratum / LLM | 12 | 11 | `qwen3`/diacritized (p_Holm=0.0909) |
-| raw / per stratum / BERT | 8 | 7 | `arabert`/gulf (p_Holm=0.112) |
-| normalized / per stratum / LLM | 12 | 12 | none |
-| normalized / per stratum / BERT | 8 | 6 | `arabert`/egyptian (p_Holm=0.554), `arabert`/gulf (p_Holm=0.224) |
-| view ablation / all docs | 6 | 6 | none |
-
-The largest p-values drive the non-significant cells. In the raw per-stratum LLM family, `qwen3` on diacritized text is not significant (p_Holm **0.0909**): both raw token counts are high, and the difference is small. After normalization the same comparison is highly significant and large (`qwen3` ratio **1.620x**). That contrast is a direct example of why the raw view cannot be used for the tokenizer-efficiency conclusion.
+All six view-ablation tests are Holm-significant. The one notable non-significant cell is `qwen3` on diacritized text in the raw view (p_Holm **0.0909**), where both raw counts are high; after normalization the same comparison is highly significant (ratio **1.620x**). Per-stratum families are in `results/comparison.json`.
 
 On the BERT side, `arabert` is not distinguishable from `aratoken` on Egyptian and Gulf after Holm correction; `camelbert` is slightly lower than `aratoken` on Gulf but the effect is small. These are encoder tokenizers with a 512-token context, not substitutes for an LLM tokenizer.
 
@@ -265,12 +253,3 @@ python compare.py
 ```
 
 The script reads `results/tokenization.json` and `results/cache/token_counts.jsonl`, validates every token sum against the published metrics, and writes `results/COMPARISON.md` and `results/comparison.json`. It uses only the Python standard library. It does not call a tokenizer or an API. If the inputs are missing, run `python bench.py tokenize` first.
-
-## Appendix: JSON fields
-
-- `all_docs[view][group]`: rows for all documents; `group` is `llm` or `baseline`.
-- `strata[view][stratum][group]`: the same rows for one stratum.
-- `reference_all` / `reference_strata`: the `aratoken` reference rows, which have no paired test.
-- `view_ablation.all_docs` / `view_ablation.strata`: raw-to-normalized paired rows.
-- `test`: `p`, `p_holm`, `significant_holm`, `family`, `median_diff`, `mean_diff`, `dz`, `rank_biserial`, win rates, `n_nonzero`, and `n_zero`.
-- `ratio_ci`: the existing 95% document-level paired bootstrap interval for the aggregate token ratio.

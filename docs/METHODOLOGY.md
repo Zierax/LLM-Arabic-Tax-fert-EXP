@@ -6,13 +6,13 @@ Every claim requires `n`, `CI`, `view`, `stratum`. No narrative; objective only.
 
 ---
 
-## 1. Design — three separate arms (`TOKENIZATION.md`, `TTFT.md` if run, `REPORT.md` if prices configured)
+## 1. Design — three separate arms (`REPORT.md`/`COMPARISON.md`, `COST.md`, TTFT closed by decision)
 
 | Arm (`results/*.md`) | Measures (`tokenization.json` / `results/*.md`) | Does not measure | Mode |
 |---|---|---|---|
-| A. Tokenizer benchmark (`TOKENIZATION.md`) | `token inflation` (`fertility` = tokens/word), chars/token (`metrics[*].chars_per_token`), bytes/token (`bytes_per_token`), UNK rate (`unk_rate`), per-stratum (`scope`=`stratum`), per-view (`raw`/`nfkc`/`aratoken_norm`) | Model quality, cost, latency | CPU, deterministic (`core.py` + `bench.py`) |
-| B. Cost audit (`REPORT.md`) | `cost ratio` = `token inflation` × `provider price` / `reference price` (`config.yaml` pricing) | GPU cost, energy, output cost, caching effects | Tokenizer + pricing snapshot (`provider-reported count` for `gemini`; `local tokenizer count` for others) |
-| C. TTFT benchmark (`TTFT.md`) | `TTFT slope (ms/token)` (median / p95 TTFT vs input `tokens` from `tokenization.json`) | Isolated tokenizer effect (`ttft` measures model + provider); quality of response | Streaming provider / vLLM (`docs/RUNBOOK.md` section 4) |
+| A. Tokenizer benchmark (`REPORT.md`, `COMPARISON.md`) | `token inflation` (`fertility` = tokens/word), chars/token (`metrics[*].chars_per_token`), bytes/token (`bytes_per_token`), UNK rate (`unk_rate`), per-stratum (`scope`=`stratum`), per-view (`raw`/`nfkc`/`aratoken_norm`) | Model quality, cost, latency | CPU, deterministic (`core.py` + `bench.py`) |
+| B. Cost audit (`COST.md`) | `cost ratio` = `token inflation` × `provider price` / `reference price` (`config.yaml` pricing) | GPU cost, energy, output cost, caching effects | Tokenizer + pricing snapshot (`provider-reported count` for `gemini`; `local tokenizer count` for others) |
+| C. TTFT benchmark (closed by decision, not run) | `TTFT slope (ms/token)` (median / p95 TTFT vs input `tokens`) | Isolated tokenizer effect (`ttft` measures model + provider); quality of response | No rows in this repository |
 
 Separation required: combining produces unverifiable claims (e.g., "tokenizer X faster" measured across different providers or without `provider`/`stratum` specified). Each arm has separate file (`docs/METHODOLOGY.md` sections 1, 4, 8). `results/COMPARISON.md` synthesizes A + statistical comparison; does not claim B or C results.
 
@@ -162,7 +162,7 @@ d_i = (tokens_candidate_i - tokens_reference_i) / words_raw_i
 ## 7. Threats / limitations (`docs/METHODOLOGY.md` section 9; `results/COMPARISON.md` section 8; `docs/RESEARCH.md` point 6; `docs/RUNBOOK.md` hardware verification)
 
 - **Cost (`cost ratio`) scoped to priced hosts**: priced snapshot 2026-12-14 in `config.yaml` `pricing` (section 6.3). `cost ratio` is computed only between priced hosts (`qwen3`/Alibaba vs `o200k`/GPT-4.1-mini host example; headline 0.542). No cost ratio vs the local `aratoken` reference (no per-token price); `token inflation` vs `aratoken` (section 5) is not a price. `results/COMPARISON.md` predates the snapshot and its cost table remains `-`.
-- **No TTFT (`TTFT slope`) result**: `docs/RUNBOOK.md` section 4 protocol defined (`nvidia-smi` verification required + `vLLM`); not executed (`results/TTFT.md` = `not_executed`; `hardware_unverified` if applicable). `results/COMPARISON.md` line 5: no `TTFT slope (ms/token)` claim made.
+- **No TTFT (`TTFT slope`) result**: the TTFT arm was closed by decision and has no rows in this repository; no `TTFT slope (ms/token)` claim is made.
 - **Main corpus has no English arm**: the 50,000-word corpus in section 2 remains Arabic-only; no English whitespace-`token inflation` comparison on unrelated corpora is made from it. The separate FLORES premium arm (section 6.1) is content-matched and does not change the main-corpus claims.
 - **Downstream quality scoped to a frozen probe**: `token inflation` (`fertility`) ≠ model quality. Section 6.9 reports one downstream proxy (frozen AraBERT dialect-ID probe, test n=54): segmentation modes do not clearly hurt it, and CAMeL mode is suggestively above `raw` (macro-F1 delta [+0.006, +0.198]). No fine-tuned or generation-quality claim is made. UNK extremes remain as before (`arabert` `raw` `diacritized` `unk_rate` = 98.48%; `camelbert` = 98.59%) and are not evidence of efficient encoding.
 - **Raw confounded (`docs/METHODOLOGY.md` section 4)**: `raw` mixes vocabulary, internal normalizer differences (`normalize_aratoken` vs tokenizer's own `NFKC`/`lower`/`WordPiece`), and UNK behavior (`aratoken` `raw` out-of-distribution). `aratoken_norm` removes confound but also removes diacritics; it answers vocabulary-efficiency questions (`token inflation` comparison), not diacritized-cost questions (`docs/METHODOLOGY.md` section 4.3; `docs/RESEARCH.md` H5; `results/COMPARISON.md` section 3.4; `docs/METHODOLOGY.md` section 9.4).

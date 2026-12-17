@@ -113,7 +113,9 @@ def build_cost(
                     [(int(r["tokens"]), int(r["words"])) for r in group],
                     n_boot=n_boot,
                     ci=ci_level,
-                    seed=core.seed_int(f"cost|{tokenizer}|{view}|{scope}"),
+                    seed=core.seed_int(
+                        f"{tokenizer}|{view}|{'__all__' if scope == 'all' else scope}"
+                    ),
                 )
                 rows.append(
                     {

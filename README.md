@@ -2,7 +2,7 @@
 
 > **One-line idea:** tokenizing the same Arabic text with an English-centric, multilingual, or Arabic-specialized tokenizer can produce very different token counts — and therefore different cost and latency. This experiment measures that difference on one fixed Arabic corpus, not on isolated examples.
 
-**Status:** the API-free MVP ran locally on the full 50,000-word corpus (1,499 documents, six open tokenizers, CPU only). Results are in `results/REPORT.md` and `results/TOKENIZATION.md`. The API and TTFT arms are optional and have not been run. Server steps are in `docs/RUNBOOK.md`.
+**Status:** the API-free MVP ran locally on the full 50,000-word corpus (1,499 documents, six open tokenizers, CPU only). Results are in `results/REPORT.md` and `results/COMPARISON.md`. The TTFT arm was closed by decision and is not part of this repository; the cost audit uses a dated price snapshot (`results/COST.md`). Server steps are in `docs/RUNBOOK.md`.
 
 ---
 
@@ -12,9 +12,9 @@ Three separate things, each with a different interpretation:
 
 | Arm | Question | Unit | Output |
 |---|---|---|---|
-| **1. Tokenizer benchmark** | How many tokens per word? How many characters per token? | tokenizer only (CPU) | `results/TOKENIZATION.md` |
-| **2. Cost audit** | What does one million words cost at a provider price? | tokenizer × provider price | `results/REPORT.md` |
-| **3. TTFT** | How long until the first token arrives? | model + provider + network | `results/TTFT.md` |
+| **1. Tokenizer benchmark** | How many tokens per word? How many characters per token? | tokenizer only (CPU) | `results/REPORT.md`, `results/COMPARISON.md` |
+| **2. Cost audit** | What does one million words cost at a provider price? | tokenizer × provider price | `results/COST.md` |
+| **3. TTFT** | How long until the first token arrives? | model + provider + network | closed by decision (not run) |
 
 > **Important:** fertility is a tokenizer metric. API cost depends on the provider's price per token. TTFT depends on the model, network, and queueing. **Do not mix the three**, and do not say "AraToken is 2.5× faster" without specifying what is faster, at what price, and on which model.
 
@@ -127,7 +127,7 @@ python bench.py report
 
 - No API calls and no GPU required.
 - Gemini, Llama 4, and TTFT are outside the MVP; add them later.
-- The metric here is a **token ratio**, not real dollars. The dollar table stays `—` until you fill in provider prices.
+- The metric here is a **token ratio**, not real dollars. Dollar figures use the dated price snapshot in `config.yaml` (2026-12-14) and are reported per host in `results/COST.md`; a token ratio is not a price.
 - The 4GB VRAM is irrelevant for the MVP; all tokenizers run on CPU. Local TTFT on 4GB is a demo, not a strong benchmark.
 
 **Full-run result (2026-10-25, 50,000 words / 1,499 documents):**
@@ -139,7 +139,7 @@ python bench.py report
 
 - `aratoken_norm` removes diacritics, so it is not a substitute for `raw` when measuring diacritized input; use `raw` for that. It is a unified comparison view for the paper's number.
 - `o200k` in `raw` = **2.372**, and `aratoken` = **2.318**; the difference is small and is not evidence of sufficiency.
-- Paired CIs and per-stratum tables are in `results/REPORT.md`. Dollar cost is `—` because no real prices are configured; there is no price claim without documented prices.
+- Paired CIs and per-stratum tables are in `results/REPORT.md`. Dollar cost is reported in `results/COST.md` for the priced hosts (`o200k` host example GPT-4.1-mini, `qwen3` host Qwen3-8B on Alibaba): `aratoken_norm`, n=1,499, `o200k` host $0.742 [0.733, 0.751] and `qwen3` host $0.403 [0.398, 0.407] per 1M words (price-weighted cost ratio 0.542 [0.540, 0.545]). No cost ratio is computed against local `aratoken` (no per-token price).
 - The smoke run (26 documents / 270 words) validates the pipeline only; it is not a research result.
 
 ### Local (smoke only)
@@ -173,11 +173,19 @@ The smoke run tests the pipeline on 26 documents / 270 words. **Its numbers are 
 │   ├── METHODOLOGY.md   # Design, equations, statistics, limitations
 │   └── RUNBOOK.md       # Server steps, vLLM, troubleshooting
 └── results/
-    ├── TOKENIZATION.md
-    ├── TTFT.md
     ├── REPORT.md
+    ├── COMPARISON.md
+    ├── PREMIUM.md
+    ├── SEGMENTATION.md
+    ├── CAMEL.md
+    ├── CAMEL_egyptian.md
+    ├── CAMEL_gulf.md
+    ├── FARASA.md
+    ├── GOLD.md
+    ├── SILVER.md
+    ├── COST.md
+    ├── DOWNSTREAM.md
     ├── tokenization.json
-    ├── ttft.json
     └── cache/
 ```
 
@@ -189,11 +197,17 @@ The smoke run tests the pipeline on 26 documents / 270 words. **Its numbers are 
 
 | File | Contents | When to read |
 |---|---|---|
-| `results/TOKENIZATION.md` | Fertility, chars/token, CIs, per-stratum, views, paired, cost | Start here |
-| `results/TTFT.md` | Median/p95 TTFT, OLS slope, errors | After running TTFT |
-| `results/REPORT.md` | Executive summary + all tables | For delivery/review |
+| `results/REPORT.md` | Executive summary + all tokenizer tables | Start here |
+| `results/COMPARISON.md` | Paired statistics: Wilcoxon/Holm, effect sizes, per-stratum | For the statistical claims |
+| `results/COST.md` | Priced input cost per host (USD per 1M words) with CIs | For dollar figures |
+| `results/PREMIUM.md` | English/Arabic token premium on FLORES-200 | Cross-language comparison |
+| `results/SEGMENTATION.md` | D3-lite segmentation effect | Segmentation arm |
+| `results/CAMEL.md`, `CAMEL_egyptian.md`, `CAMEL_gulf.md` | CAMeL lexicon segmentation per stratum | Segmentation arm (CAMeL) |
+| `results/FARASA.md` | Farasa segmentation (MSA) | Segmentation arm (Farasa) |
+| `results/GOLD.md` | Human-gold tokens-per-morpheme + boundary scores | Gold evaluation |
+| `results/SILVER.md` | Lexicon-silver samples (not human gold) | Silver evaluation |
+| `results/DOWNSTREAM.md` | Frozen-AraBERT dialect-ID probe | Downstream proxy |
 | `results/tokenization.json` | The same data, machine-readable, plus metadata | Further analysis |
-| `results/ttft_raw.jsonl` | Every raw request, including errors | Audit |
 | `data/corpus_manifest.json` | Word counts, sources, revisions, SHA256 | Reproducibility |
 
 ---
@@ -217,16 +231,14 @@ The smoke run tests the pipeline on 26 documents / 270 words. **Its numbers are 
 | Python/venv + dependencies | ✅ Works locally (Python 3.12.15) |
 | `doctor`, `corpus --smoke`, `tokenize`, `report` | ✅ Works |
 | View ablation paired + CI | ✅ Works on the full 50k corpus |
-| TTFT dry-run | ✅ Works |
-| TTFT streaming client | ✅ Tested against a fake SSE server |
+| TTFT arm | ⛔ Closed by decision; not part of this repository |
 | Full 50k corpus build | ✅ 50,000 words / 1,499 documents; SHA256 `fbc6e3972e95037f6e318eb402fb18d4de0ede428d888b16f71a372218c3c72a` |
 | Six open tokenizers on the full corpus | ✅ All 1,499 documents; 90 metric rows |
 | Llama 4 tokenizer | ⏳ Gated; unavailable locally |
 | Gemini tokenizer | ⏳ Requires `GEMINI_API_KEY` |
 | Falcon Arabic tokenizer | ❌ Not publicly downloadable — excluded |
 | T100 GPU | ⏳ Unknown; verify on the server |
-| API cost table | ⏳ All `—` until real prices are filled |
-| TTFT benchmark | ⏳ Not run; local 4GB is demo only |
+| API cost table | ✅ Priced snapshot 2026-12-14 in `results/COST.md` (input only, per host) |
 
 Source revisions are pinned in `config.yaml` and recorded in `data/corpus_manifest.json` (Wikipedia `b04c8d1ceb2f5cd4588862100d08de323dccfbaa`, dataflare `5e5bfb845bd8abefcee684bb97b05fea0f6231d9`, Tashkeela `96cc2daa40aa7357476ebcaf62392913d75e5a21`).
 

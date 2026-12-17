@@ -270,10 +270,8 @@ def render_markdown(result: dict[str, Any]) -> str:
         add("")
     add("## Limitations")
     add("")
-    add("- Lexicon-level selection only: no context disambiguator (MLE/BERT) was applied, so ambiguous words get the most frequent CALIMA boundary pattern, which can be wrong in context.")
     add(f"- {stratum_name} stratum only ({db_name}); other strata are separate runs with their own CALIMA databases.")
-    add("- The `+` delimiter is counted as ordinary text fed to each tokenizer.")
-    add("- Arabic BERT baselines are not LLM tokenizers; `o200k` is an English-centric proxy, not Llama 4.")
+    add("- Shared method limits (lexicon-level selection without a context disambiguator, the `+` delimiter cost, BERT baselines not being LLM tokenizers, and `o200k` being an English-centric proxy rather than Llama 4) are in `docs/METHODOLOGY.md` section 7 and are not repeated here.")
     add("")
     return "\n".join(lines).rstrip() + "\n"
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "created_at": "2026-12-14T20:36:32+00:00",
+    "created_at": "2026-12-17T14:19:45+00:00",
     "input": "corpus.jsonl",
     "input_sha256": "fbc6e3972e95037f6e318eb402fb18d4de0ede428d888b16f71a372218c3c72a",
     "camel_cache": "camel_segmented.jsonl",
@@ -27,7 +27,9 @@
       "seed": 20261025
     },
     "config_file": "config.yaml",
-    "camel_method": "CAMeL Tools CALIMA MSA lexicon (calima-msa-r13): most frequent undiacritized d3seg boundary pattern per word, no context disambiguator; see camel_segment.py"
+    "stratum": "msa",
+    "camel_db": "calima-msa-r13",
+    "camel_method": "CAMeL Tools CALIMA lexicon (calima-msa-r13): most frequent undiacritized lexicon boundary pattern per word (d3seg where available, bw-derived clitic pattern otherwise), no context disambiguator; see camel_segment.py"
   },
   "corpus": {
     "total_docs": 170,

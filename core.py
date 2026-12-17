@@ -1937,9 +1937,12 @@ def _md_tokenization_sections(result: dict[str, Any], cfg: dict[str, Any]) -> st
 
     parts.append(f"## 6) التكلفة (cost audit) — view = `{headline_view}`\n")
     cost_rows: list[list[Any]] = []
+    any_priced = False
     for c in result.get("cost", []):
         if c["tokenizer"] not in tokenizers:
             continue
+        if c.get("input_usd_per_1m") is not None:
+            any_priced = True
         cost_rows.append(
             [
                 c["tokenizer"],
@@ -1953,16 +1956,18 @@ def _md_tokenization_sections(result: dict[str, Any], cfg: dict[str, Any]) -> st
                 str(c.get("price_as_of") or "—"),
             ]
         )
-    parts.append(
-        _md_table(
-            ["Tokenizer", "Input $/1M tokens", "$/1M words", "Cost ratio vs ref", "Price as of"],
-            cost_rows,
-        )
-    )
-    if not cost_rows:
+    if any_priced:
         parts.append(
-            f"\n> لا توجد صفوف تكلفة: الـ view الأساسي `{headline_view}` غير موجود "
-            "في هذا التشغيل، أو لا توجد metrics له.\n"
+            _md_table(
+                ["Tokenizer", "Input $/1M tokens", "$/1M words", "Cost ratio vs ref", "Price as of"],
+                cost_rows,
+            )
+        )
+    else:
+        # An all-dash table is noise; point to the priced audit instead.
+        parts.append(
+            "> لا توجد أسعار مُعبّأة في `config.yaml` لهذا التشغيل؛ جدول التكلفة المسعّر "
+            "يُقرأ من `results/COST.md` بعد تشغيل `python cost.py`.\n"
         )
     parts.append(
         "\n> التكلفة = fertility × سعر المليون token. الحساب يستخدم الـ view الأساسي "

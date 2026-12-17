@@ -60,47 +60,6 @@ The `diacritized` column shows why `raw` is confounded: `aratoken` jumps to 6.61
 
 ---
 
-## 4. View ablation (`results/tokenization.json` `view_paired[*]`)
-
-Paired comparison `raw` → `aratoken_norm` on identical docs (`view_paired[*]`):
-
-| Tokenizer | `raw` / `norm` ratio | Change (`ratio` - 1) | `p` (`wilcoxon`) | `dz` (`Cohen's dz`) |
-|---|---:|---:|---:|---:|
-| `o200k` | 0.782 [0.751, 0.814] | -0.218 | 8.13e-22 | -0.308 |
-| `qwen3` | 0.763 [0.728, 0.796] | -0.237 | 4.94e-19 | -0.309 |
-| `aratoken` | 0.548 [0.518, 0.580] | -0.452 | 2.94e-101 | -0.402 |
-| `arabert` | 1.037 [1.032, 1.042] | +0.037 | 2.9e-49 | +0.354 |
-| `camelbert` | 1.038 [1.031, 1.044] | +0.038 | 1.5e-30 | +0.298 |
-| `aratoken_lep` | 1.017 [1.015, 1.020] | +0.017 | 3.92e-53 | +0.363 |
-
-`nfkc` is effectively inert (≤8 token change total for any tokenizer). The large effects come from `aratoken_norm`. `aratoken` drops most (`-45.2%` aggregate) because its `raw` is UNK-heavy; `o200k` and `qwen3` drop (~22%) because `raw` counts are inflated by diacritics; BERT baselines rise slightly (+3.7%, +3.8%) because the pipeline changes character classes/punctuation mapping.
-
----
-
-## 5. Paired statistical tests (`compare.py` output → `results/COMPARISON.md`)
-
-Reference: `aratoken`. Every row: `tokenizer`, `stratum`, `n_docs`, `mean_diff`, `median_diff` [IQR], `dz`, `rank_biserial`, `win_rate_less` / `win_rate_equal`, `p` (Wilcoxon), `p_holm` (Holm), significant (`p_holm` < 0.05).
-
-**Normalized (`aratoken_norm`) LLM family (`llm` = `o200k`, `qwen3`, `aratoken_lep`):**
-
-- `o200k`: `mean_diff` = +0.517, `median` = +0.483, `dz` = +2.498, `rank_biserial` = +1.000, `win_rate_less` = 0.1%, `p` = 4.19e-246, `p_holm` = 4.08e-246, significant: yes.
-- `qwen3`: `mean_diff` = +0.828, `median` = +0.800, `dz` = +3.115, `rank_biserial` = +1.000, `win_rate_less` = 0.0%, `p` = 1.36e-246, `p_holm` = 4.08e-246, significant: yes.
-- `aratoken_lep`: `mean_diff` = +0.049, `median` = 0.000, `dz` = +0.336, `rank_biserial` = +0.430, `win_rate_less` = 23.5%, `win_rate_equal` = 76.2%, `p` = 3.86e-32, `p_holm` = 4.08e-246, significant: yes.
-
-**Normalized BERT family (`baseline` = `arabert`, `camelbert`):**
-
-- `arabert`: `mean_diff` = +0.009, `median` = 0.000, `dz` = +0.090, `rank_biserial` = +0.118, `win_rate_less` = 28.1%, `win_rate_equal` = 35.4%, `p` = 0.00148, `p_holm` = 8.98e-21, significant: yes (small effect, MSA-driven).
-- `camelbert`: `mean_diff` = +0.039, `median` = +0.047, `dz` = +0.254, `rank_biserial` = +0.314, `win_rate_less` = 28.8%, `win_rate_equal` = 19.9%, `p` = 4.49e-21, `p_holm` = 8.98e-21, significant: yes.
-
-**Per-stratum (`stratum`) significant results (Holm-corrected `p_holm` < 0.05):**
-
-- `msa`: `o200k` (yes), `qwen3` (yes), `aratoken_lep` (yes), `arabert` (yes), `camelbert` (yes).
-- `egyptian`: `o200k` (yes), `qwen3` (yes), `aratoken_lep` (yes), `arabert` (no, `p_holm`=0.554), `camelbert` (yes, `p_holm`=0.000141).
-- `gulf`: `o200k` (yes), `qwen3` (yes), `aratoken_lep` (yes, `p_holm`=0.0118), `arabert` (no, `p_holm`=0.112), `camelbert` (yes, `p_holm`=0.000853).
-- `diacritized`: `o200k` (yes), `qwen3` (no, `p_holm`=0.0909 — near-tie because both `raw` counts are high), `aratoken_lep` (yes, `p_holm`=2.05e-06), `arabert` (yes, `p_holm`=6.11e-12), `camelbert` (yes, `p_holm`=1.32e-21).
-
----
-
 ## 6. View ablation (`results/COMPARISON.md` section 6; `tokenization.json` `view_paired[*]`)
 
 Paired `raw` → `aratoken_norm` (`scope`=`all`):
@@ -120,14 +79,14 @@ Paired `raw` → `aratoken_norm` (`scope`=`all`):
 
 ## 7. Significance summary (`results/COMPARISON.md` section 7)
 
-Family: `view_ablation_all` (6 tests, 1 significant failure per family not applicable here since all `p_holm` < 0.05 except none for this family — all 6 significant). Per-stratum families (`raw_stratum_llm`: 12 tests; `aratoken_norm_stratum_llm`: 12 tests; etc.). Non-significant cells: `qwen3` `raw` `diacritized` (`p_holm`=0.0909) — both raw counts high, difference small; after normalization same comparison is highly significant (`norm_diac_qwen` `ratio`=1.620, `dz`=+5.451, `p_holm`=6.58e-23). This is a direct demonstration that `raw` ranking is confounded and `aratoken_norm` is required for valid tokenizer-efficiency comparison.
+All six view-ablation tests are Holm-significant; per-stratum families have individual non-significant cells (e.g. `qwen3` `raw` `diacritized`, `p_holm`=0.0909), covered in `results/COMPARISON.md`.
 
 ---
 
 ## 8. What is blocked / not shown (`results/COMPARISON.md` section 8; `docs/METHODOLOGY.md` section 9; `docs/RUNBOOK.md`)
 
-- **Cost (`cost ratio`)**: `results/REPORT.md` cost table = `-`. `token inflation` = 1.270 (`aratoken` `aratoken_norm`); `token inflation` = 1.856 (`o200k` `aratoken_norm`). No `provider price` configured; no `cost ratio` headline without price.
-- **TTFT (`TTFT slope`)**: `docs/RUNBOOK.md` section 4 requires `nvidia-smi` verification + `vLLM`; not executed. `results/TTFT.md` = `not_executed`.
+- **Cost (`cost ratio`)**: priced snapshot 2026-12-14 in `results/COST.md` (input only, per named host). `token inflation` = 1.270 (`aratoken` `aratoken_norm`); `token inflation` = 1.856 (`o200k` `aratoken_norm`). No `cost ratio` against local `aratoken` (no per-token price).
+- **TTFT (`TTFT slope`)**: closed by decision; no TTFT rows exist in this repository, so no `TTFT slope (ms/token)` is claimed.
 - **English-Arabic arm**: `strata` = 4 Arabic only (`msa`, `egyptian`, `gulf`, `diacritized`). No English tokenizer (`en`) or English corpus (`stratum`=`en`) exists; no `token inflation` comparison English/Arabic possible.
 - **Quality**: `token inflation` ≠ accuracy. `arabert`/`camelbert` `diacritized` `raw` `unk_rate` ≈98% is a concrete counterexample.
 - **Paper replication**: `AraToken paper reports 1.199`; `our corpus: 1.270 [1.255, 1.286]` (`view`=`aratoken_norm`, `stratum`=`__all__`, `n_docs`=1,499). Not a contradiction.

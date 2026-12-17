@@ -1,16 +1,16 @@
-# CAMeL Lexicon Segmentation vs D3-lite — MSA Stratum
+# CAMeL Lexicon Segmentation vs D3-lite — msa Stratum
 
-- **Corpus:** 170 documents / 27,500 words (`n_docs`, `n_words`), MSA stratum only
+- **Corpus:** 170 documents / 27,500 words (`n_docs`, `n_words`), msa stratum only
 - **Input:** `corpus.jsonl` (SHA-256 `fbc6e3972e95037f6e318eb402fb18d4de0ede428d888b16f71a372218c3c72a`); CAMeL segmented cache `camel_segmented.jsonl` (SHA-256 `d10f4ab04990dba4d35a7d41d619a9eab0cabb3c3afa65feb06b37552f788a2e`)
 
-CAMeL segmentation is the CALIMA MSA lexicon D3 pattern (most frequent undiacritized `d3seg` boundary pattern per word, no context disambiguator; `camel_segment.py`, run under WSL). Morphemes are joined with `+`, so fertility changes include delimiter cost. This is an intrinsic token-count comparison, not a downstream-quality claim.
+CAMeL segmentation is the CALIMA lexicon (calima-msa-r13) pattern (most frequent undiacritized lexicon boundary pattern per word (`d3seg` where available, `bw`-derived clitic pattern otherwise), no context disambiguator; `camel_segment.py`, run under WSL). Morphemes are joined with `+`, so fertility changes include delimiter cost. This is an intrinsic token-count comparison, not a downstream-quality claim.
 
-## Segmentation coverage (MSA stratum)
+## Segmentation coverage (msa stratum)
 
 - CAMeL lexicon D3: 25.0% of words split (6,868/27,500), 1.274 morphemes/word; 4,625 words unanalyzed (16.8%, left unsplit), 438 diacritized words skipped.
 - D3-lite rules: 33.3% of words split (9,157/27,500), 1.373 morphemes/word.
 
-## Fertility by mode (MSA documents)
+## Fertility by mode (msa documents)
 
 | Tokenizer | raw | d3lite | camel | aratoken_norm |
 |---|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ CAMeL segmentation is the CALIMA MSA lexicon D3 pattern (most frequent undiacrit
 | `camelbert` | 1.448x [1.413, 1.484] | +0.625 | +2.55 | 7.24e-29 | yes |
 | `aratoken` | 1.707x [1.667, 1.748] | +0.878 | +3.48 | 7.24e-29 | yes |
 
-## D3-lite effect on the same MSA documents (d3lite vs raw)
+## D3-lite effect on the same msa documents (d3lite vs raw)
 
 | Tokenizer | Token ratio [95% CI] | Median delta | dz | p (Holm) | Significant |
 |---|---:|---:|---:|---:|---|
@@ -56,7 +56,5 @@ CAMeL segmentation is the CALIMA MSA lexicon D3 pattern (most frequent undiacrit
 
 ## Limitations
 
-- Lexicon-level selection only: no context disambiguator (MLE/BERT) was applied, so ambiguous words get the most frequent CALIMA boundary pattern, which can be wrong in context.
-- MSA stratum only (calima-msa-r13); Egyptian/Gulf strata would need their own CALIMA databases and are not covered here.
-- The `+` delimiter is counted as ordinary text fed to each tokenizer.
-- Arabic BERT baselines are not LLM tokenizers; `o200k` is an English-centric proxy, not Llama 4.
+- msa stratum only (calima-msa-r13); other strata are separate runs with their own CALIMA databases.
+- Shared method limits (lexicon-level selection without a context disambiguator, the `+` delimiter cost, BERT baselines not being LLM tokenizers, and `o200k` being an English-centric proxy rather than Llama 4) are in `docs/METHODOLOGY.md` section 7 and are not repeated here.
