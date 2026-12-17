@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "created_at": "2026-12-17T10:16:27+00:00",
+    "model": "aubmindlab/bert-base-arabertv02 (local copy: bert-base-arabertv02)",
+    "model_commit": null,
+    "probe": "logistic regression (balanced, C=1.0) on frozen AraBERT [CLS], standardized features",
+    "classes": [
+      "msa",
+      "egyptian",
+      "gulf"
+    ],
+    "split": {
+      "msa": {
+        "total": 60,
+        "train": 42,
+        "test": 18
+      },
+      "egyptian": {
+        "total": 60,
+        "train": 42,
+        "test": 18
+      },
+      "gulf": {
+        "total": 60,
+        "train": 42,
+        "test": 18
+      }
+    },
+    "test_frac": 0.3,
+    "modes": [
+      "raw",
+      "aratoken_norm",
+      "d3lite",
+      "camel"
+    ],
+    "seed": 20261025,
+    "n_boot": 2000,
+    "ci": 0.95,
+    "input": "corpus.jsonl",
+    "input_sha256": "fbc6e3972e95037f6e318eb402fb18d4de0ede428d888b16f71a372218c3c72a",
+    "max_length": 128,
+    "embeddings_cache": "results/cache/embeddings/embeddings_<mode>_<split>.npz (doc_id-keyed)",
+    "max_per_class": 60
+  },
+  "by_mode": {
+    "raw": {
+      "accuracy": 0.7962962962962963,
+      "macro_f1": 0.7882919005613472,
+      "per_class_f1": {
+        "msa": 1.0,
+        "egyptian": 0.7441860465116279,
+        "gulf": 0.6206896551724138
+      },
+      "accuracy_ci": [
+        0.6851851851851852,
+        0.8888888888888888
+      ],
+      "macro_f1_ci": [
+        0.6717940199335548,
+        0.8868691153314696
+      ]
+    },
+    "aratoken_norm": {
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7714285714285714,
+      "per_class_f1": {
+        "msa": 1.0,
+        "egyptian": 0.7142857142857143,
+        "gulf": 0.6
+      },
+      "accuracy_ci": [
+        0.6666666666666666,
+        0.8888888888888888
+      ],
+      "macro_f1_ci": [
+        0.6571284271284271,
+        0.8721908226212387
+      ],
+      "diff_vs_raw": {
+        "accuracy": [
+          -0.05555555555555558,
+          0.0
+        ],
+        "macro_f1": [
+          -0.055223435514995714,
+          0.0
+        ]
+      }
+    },
+    "d3lite": {
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8694638694638694,
+      "per_class_f1": {
+        "msa": 1.0,
+        "egyptian": 0.8205128205128205,
+        "gulf": 0.7878787878787878
+      },
+      "accuracy_ci": [
+        0.7777777777777778,
+        0.9444444444444444
+      ],
+      "macro_f1_ci": [
+        0.7701804368471036,
+        0.9470456680212778
+      ],
+      "diff_vs_raw": {
+        "accuracy": [
+          -0.03703703703703709,
+          0.18518518518518512
+        ],
+        "macro_f1": [
+          -0.04334709798972074,
+          0.20033947295935794
+        ]
+      }
+    },
+    "camel": {
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8885448916408668,
+      "per_class_f1": {
+        "msa": 1.0,
+        "egyptian": 0.8421052631578947,
+        "gulf": 0.8235294117647058
+      },
+      "accuracy_ci": [
+        0.7962962962962963,
+        0.9629629629629629
+      ],
+      "macro_f1_ci": [
+        0.7920713601532566,
+        0.9626318134909465
+      ],
+      "diff_vs_raw": {
+        "accuracy": [
+          0.0,
+          0.18518518518518523
+        ],
+        "macro_f1": [
+          0.0062678062678062085,
+          0.19796156673518078
+        ]
+      }
+    }
+  }
+}
